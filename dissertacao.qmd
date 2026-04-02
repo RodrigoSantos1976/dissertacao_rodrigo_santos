@@ -1,0 +1,268 @@
+---
+lang: pt-BR
+format:
+  pdf:
+    pdf-engine: xelatex
+    include-in-header:
+      - file: pre_textuais.tex
+      - text: |
+          \usepackage{indentfirst}
+          \usepackage{microtype}
+          % ==========================
+          % DADOS EDITAVEIS DA DISSERTACAO
+          % Edite apenas os campos usuais.
+          % ==========================
+          \newcommand{\InstituicaoDissertacao}{Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais}
+          \newcommand{\CampusDissertacao}{Campus Formiga}
+          \newcommand{\ProgramaDissertacao}{Mestrado Profissional em Administração}
+          \newcommand{\NomeAutorDissertacao}{Nome Completo do Discente}
+          % Se a dissertacao tiver subtitulo, preencha o campo abaixo.
+          % Se nao tiver, deixe o campo vazio.
+          \newcommand{\TituloDissertacao}{Título da Dissertação}
+          \newcommand{\SubtituloDissertacao}{}
+          \newcommand{\CidadeDissertacao}{Formiga}
+          \newcommand{\EstadoDissertacao}{MG}
+          \newcommand{\AnoDissertacao}{2026}
+          % Se houver coorientador(a), preencha o campo abaixo.
+          % Se nao houver, deixe o campo vazio.
+          \newcommand{\OrientadorDissertacao}{Prof. Dr. Washington Santos da Silva}
+          \newcommand{\CoorientadorDissertacao}{}
+          % Campo institucional fixo do curso.
+          \newcommand{\LinhaPesquisaDissertacao}{Finanças Corporativas e Investimentos}
+          \newcommand{\AreaConcentracaoDissertacao}{Finanças}
+          \newcommand{\TituloObtidoDissertacao}{Mestre em Administração}
+          \newcommand{\TextoApresentacaoDissertacao}{Dissertação apresentada ao Programa de Pós-Graduação em Administração do Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais (IFMG) -- Campus Formiga, como requisito parcial para obtenção do título de \TituloObtidoDissertacao.}
+          \newcommand{\DataAprovacaoDissertacao}{00 de mês de 2026}
+          \newcommand{\PalavrasChaveDissertacao}{palavra-chave 1; palavra-chave 2; palavra-chave 3.}
+          \newcommand{\KeywordsDissertation}{keyword 1; keyword 2; keyword 3.}
+          \newcommand{\MembroBancaUmNome}{Prof. Dr. Nome do Orientador}
+          \newcommand{\MembroBancaUmFuncao}{Orientador}
+          \newcommand{\MembroBancaUmInstituicao}{IFMG}
+          \newcommand{\MembroBancaDoisNome}{Prof. Dr. Nome do Examinador Interno}
+          \newcommand{\MembroBancaDoisFuncao}{Avaliador interno}
+          \newcommand{\MembroBancaDoisInstituicao}{IFMG}
+          \newcommand{\MembroBancaTresNome}{Prof. Dr. Nome do Examinador Externo}
+          \newcommand{\MembroBancaTresFuncao}{Avaliador externo}
+          \newcommand{\MembroBancaTresInstituicao}{UFMG}
+          \newcommand{\MembroBancaQuatroNome}{}
+          \newcommand{\MembroBancaQuatroFuncao}{}
+          \newcommand{\MembroBancaQuatroInstituicao}{}
+          \newcommand{\MembroBancaCincoNome}{}
+          \newcommand{\MembroBancaCincoFuncao}{}
+          \newcommand{\MembroBancaCincoInstituicao}{}
+    documentclass: report
+    papersize: a4
+    geometry:
+      - top = 3cm
+      - bottom = 2cm
+      - left = 3cm
+      - right = 2cm
+    fontsize: 12pt
+    linestretch: 1.25
+    indent: true
+    toc: false
+    toc-title: Sumário
+    number-sections: true
+    fig-dpi: 300
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    link-citations: true
+execute: 
+  echo: false
+  warning: false
+  message: false
+bibliography: referencias.bib
+csl: associacao-brasileira-de-normas-tecnicas-ipea.csl
+reference-section-title: Referências
+crossref:
+  fig-prefix: 'Fig.'
+  tbl-prefix: 'Tab.'
+editor: source
+---
+
+<!--
+Use este projeto apenas para redacao e reproducao final dos resultados.
+Carregue apenas dados limpos finais de `dados-limpos/` (.rds) e reutilize
+somente os codigos finais de modelos, tabelas e graficos.
+Limpeza, construcao da base, exploracao e testes permanecem no projeto analitico.
+-->
+
+```{r}
+#| label: setup
+#| eval: false
+
+# altere para eval: true apenas quando desejar
+# executar este chunk de configuracao.
+#
+# Os demais chunks podem ser executados separadamente,
+# com suas proprias opcoes.
+
+# altere os pacotes abaixo de acordo com as 
+# necessidades da sua dissertação.
+
+# carrega os pacotes utilizados
+library(here)      # para usar caminhos relativos
+library(tidyverse) # readr, dplyr, ggplot2, etc.
+library(gt)        # para tabelas gerais
+library(modelsummary) # para tabelas com os resultados de modelos
+
+# altere o nome do arquivo arquivo_limpo.rds para 
+# o nome do arquivo limpo que você deseja carregar.
+
+# define o caminho relativo para o arquivo de dados limpos
+path_limpos <- here::here("dados-limpos/arquivo_limpo.rds")
+
+# importa o arquivo de dados limpos
+dados_limpos <- readr::read_rds(path_limpos)
+```
+
+
+
+\pagenumbering{gobble}
+
+\capaDissertacao
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{empty}
+
+\folhaDeRostoDissertacao
+
+\inserirFichaCatalografica
+
+\folhaDeAprovacaoDissertacao
+
+<!--
+Dedicatória opcional.
+Para usar este elemento, remova os marcadores de comentário HTML que envolvem o bloco abaixo.
+-->
+
+<!--
+\begin{dedicatoriadissertacao}
+
+Dedique este trabalho a quem fez parte da sua trajetória acadêmica,
+profissional ou pessoal.
+
+\end{dedicatoriadissertacao}
+-->
+
+<!--
+Agradecimentos opcionais.
+Para usar este elemento, remova os marcadores de comentário HTML que envolvem o bloco abaixo.
+-->
+
+<!--
+\begin{agradecimentosdissertacao}
+
+Escreva aqui os agradecimentos. Se preferir, remova esta página na versão
+inicial e a recoloque apenas quando o texto estiver mais avançado.
+
+\end{agradecimentosdissertacao}
+-->
+
+\begin{resumodissertacao}
+
+Apresente o problema de pesquisa, o objetivo principal, a abordagem
+metodológica, os resultados centrais e a principal contribuição da
+dissertação em um único texto corrido.
+
+\end{resumodissertacao}
+
+\begin{abstractdissertacao}
+
+Write a concise abstract in English with the research problem, objective,
+methods, main results, and contribution of the dissertation.
+
+\end{abstractdissertacao}
+
+<!--
+Listas opcionais.
+Descomente as linhas abaixo apenas se houver figuras ou tabelas no trabalho.
+Nao use lof/lot no YAML deste template.
+-->
+
+<!--
+\inserirListaDeFigurasDissertacao
+
+\inserirListaDeTabelasDissertacao
+-->
+
+\inserirSumarioDissertacao
+
+\clearpage
+\pagestyle{textualdissertacao}
+
+
+
+<!--
+Nas próximas linhas, você escreverá as seções da sua dissertação.
+-->
+
+
+
+# Introdução {#sec-introducao}
+
+Escreva aqui a introdução da dissertação.
+
+
+
+
+# Revisão da Literatura {#sec-revisao}
+
+Escreva aqui a seção de revisão da literatura. 
+
+Use subseções para organizar o conteúdo, caso necessário e desejável.
+
+Caso necessário, é possível e desejável apresentar os conceitos ou 
+modelos teóricos relevantes nesta seção, ao invés de criar uma 
+seção para conter um referencial teórico. 
+
+
+
+
+# Metodologia {#sec-metodologia}
+
+
+Escreva aqui a seção sobre a metodologia
+
+Utilize as subseções que forem necessárias para detalhar os procedimentos 
+metodológicos adotados, incluindo informações sobre os dados utilizados.
+
+
+
+
+# Resultados e Discussão {#sec-resultados}
+
+Escreva aqui a seção de resultados e discussão.
+
+
+
+
+# Conclusão {#sec-conclusao}
+
+Escreva aqui as conclusões da sua dissertação.
+
+
+
+
+# Referências {#sec-referencias .unnumbered}
+
+::: {#refs}
+:::
+
+
+
+
+<!--
+Pós-textuais opcionais:
+
+\appendix
+
+# Título do Apêndice
+
+Se necessário, descomente esta seção para apresentar materiais 
+complementares neste apêndice. 
+
+Se não houver apêndice, apague esta seção de comentários.
+-->
