@@ -372,6 +372,10 @@ $$(R_{it} - R_{ft}) = \alpha_i + \beta_i Mkt_t + s_i SMB_t + h_i HML_t + w_i WML
 
 
 
+## Critérios fundamentais de Graham adaptados ao Brasil
+
+A @tbl-2 detalha o processo de calibração paramétrica entre as diretrizes originais de @graham2003intelligent e as adaptações propostas por @palazzo2018carteiras. Observa-se que, para viabilizar a aplicação da estratégia no mercado brasileiro, foi necessário flexibilizar critérios de temporalidade.
+
 ```{r}
 #| label: tbl-2
 #| tbl-cap: "Comparação entre os filtros de Graham (2007) e Palazzo et al. (2018)."
@@ -420,20 +424,19 @@ tab02 %>%
   column_spec(3, width = "6.5cm")     # Largura da coluna Palazzo
 ```
 
-## Critérios fundamentais de Graham adaptados ao Brasil
 
-Foram aplicados filtros inspirados em Graham, com adaptações sugeridas por @palazzo2018carteiras para o contexto brasileiro, incluindo:
-
-1. **Receita operacional bruta**
-2. **Liquidez Corrente > 1,22**
-3. **Dividendos Ininterruptos por 5 anos **
-4. **Lucros positivos nos últimos 5 anos **
-5. **Crescimento dos lucros **
-6. **P/L < 15**
-7. **P/VPA < 1,5**
-8. **Valor Intrínseco e Margem de Segurança**
+## Critérios fundamentais de Graham adaptados ao presente estudo
 
 
+A estratégia de investimento adotada baseia-se na adaptação dos filtros de @graham2003intelligent ao cenário brasileiro, conforme sugerido por @palazzo2018carteiras. A seleção dos ativos para a composição das carteiras obedeceu rigorosamente aos seguintes critérios:
+
+1. Receita Operacional Bruta: Superior a R$ 300 milhões.
+2. Liquidez Corrente: Índice igual ou superior a 1,22.
+3. Dividendos Ininterruptos: Histórico de pagamentos nos últimos 5 anos.
+4. Lucros Positivos: Resultados líquidos anuais positivos nos últimos 5 anos.
+5. Preço/Lucro ($P/L$): Múltiplo inferior a 15.
+6. Preço/Valor Patrimonial ($P/VPA$): Múltiplo inferior a 1,5.
+7. Valor Intrínseco e Margem de Segurança: Mínimo de 33%.
 
 ### Receita operacional bruta
 
