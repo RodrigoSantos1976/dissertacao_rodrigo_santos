@@ -15,11 +15,11 @@ format:
           \newcommand{\InstituicaoDissertacao}{Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais}
           \newcommand{\CampusDissertacao}{Campus Formiga}
           \newcommand{\ProgramaDissertacao}{Mestrado Profissional em Administração}
-          \newcommand{\NomeAutorDissertacao}{Nome Completo do Discente}
+          \newcommand{\NomeAutorDissertacao}{Rodrigo Emiliano dos Santos}
           % Se a dissertacao tiver subtitulo, preencha o campo abaixo.
           % Se nao tiver, deixe o campo vazio.
-          \newcommand{\TituloDissertacao}{Título da Dissertação}
-          \newcommand{\SubtituloDissertacao}{}
+          \newcommand{\TituloDissertacao}{Value Investing no Mercado Brasileiro}
+          \newcommand{\SubtituloDissertacao}{Aplicação da Fórmula de Valor Intrínseco de Benjamin Graham na Seleção de Carteiras no Mercado Brasileiro}
           \newcommand{\CidadeDissertacao}{Formiga}
           \newcommand{\EstadoDissertacao}{MG}
           \newcommand{\AnoDissertacao}{2026}
@@ -33,8 +33,8 @@ format:
           \newcommand{\TituloObtidoDissertacao}{Mestre em Administração}
           \newcommand{\TextoApresentacaoDissertacao}{Dissertação apresentada ao Programa de Pós-Graduação em Administração do Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais (IFMG) -- Campus Formiga, como requisito parcial para obtenção do título de \TituloObtidoDissertacao.}
           \newcommand{\DataAprovacaoDissertacao}{00 de mês de 2026}
-          \newcommand{\PalavrasChaveDissertacao}{palavra-chave 1; palavra-chave 2; palavra-chave 3.}
-          \newcommand{\KeywordsDissertation}{keyword 1; keyword 2; keyword 3.}
+          \newcommand{\PalavrasChaveDissertacao}{value investing; valor intrínseco; Benjamin Graham.}
+          \newcommand{\KeywordsDissertation}{value investing; Intrinsic Value; Benjamin Graham.}
           \newcommand{\MembroBancaUmNome}{Prof. Dr. Nome do Orientador}
           \newcommand{\MembroBancaUmFuncao}{Orientador}
           \newcommand{\MembroBancaUmInstituicao}{IFMG}
@@ -163,16 +163,25 @@ inicial e a recoloque apenas quando o texto estiver mais avançado.
 
 \begin{resumodissertacao}
 
-Apresente o problema de pesquisa, o objetivo principal, a abordagem
-metodológica, os resultados centrais e a principal contribuição da
-dissertação em um único texto corrido.
+  O desempenho superior das estratégias de investimento em valor tem sido amplamente documentado na literatura financeira internacional. Embora Fama e French (1992) não adotem explicitamente o arcabouço original de Benjamin Graham, seus modelos multifatoriais de apreçamento de ativos fornecem uma explicação robusta para os retornos excedentes persistentes observados em carteiras compostas por ações subavaliadas. Em particular, a compensação por exposições a riscos sistemáticos — como tamanho e valor — oferece uma fundamentação econômica coerente com os princípios subjacentes ao value investing.
+
+Esta dissertação examina o desempenho de carteiras de ações construídas no mercado acionário brasileiro no período de 2015 a 2025. A seleção dos ativos segue os critérios fundamentalistas de Graham, empiricamente adaptados à realidade brasileira em consonância com Palazzo (2018), acrescidos do requisito de uma Margem de Segurança mínima de 33\% em relação ao valor intrínseco estimado. O desempenho das carteiras é avaliado por meio do Capital Asset Pricing Model (CAPM) e de uma sequência de modelos multifatoriais de apreçamento de ativos, incluindo o modelo de três fatores de Fama–French, o modelo de quatro fatores de Carhart e um modelo de cinco fatores baseado nos fatores de risco do NEFIN, contemplando mercado, tamanho, valor, momentum e investimento.
+
+Os resultados empíricos indicam que a carteira baseada nos critérios de Graham apresenta uma exposição defensiva às flutuações do mercado e uma sensibilidade pronunciada ao fator tamanho (SMB), sugerindo que a estratégia está fortemente associada ao risco de empresas de menor capitalização no mercado brasileiro. Embora as carteiras apresentem desempenho superior em termos de retornos acumulados e métricas ajustadas ao risco, como o Índice de Sharpe modificado, a persistência de alfas estatisticamente significativos nas regressões multifatoriais indica que tais retornos excedentes não são plenamente explicados pela exposição a fatores de risco sistemáticos.
+
+De forma geral, este estudo contribui para a literatura ao integrar os princípios clássicos do Value Investing, o critério de Margem de Segurança e modelos contemporâneos de apreçamento multifatorial no contexto brasileiro. Os resultados reafirmam a relevância do arcabouço de Graham, ao mesmo tempo em que esclarecem as fontes subjacentes de retorno das carteiras de valor, demonstrando que seu desempenho superior não é apenas derivado da exposição a riscos sistemáticos tradicionais, mas também da captura de retornos anormais persistentes. A significância estatística do intercepto (Alfa) em todos os modelos estimados, inclusive na especificação mais abrangente de cinco fatores, sugere que a estratégia de seleção de ativos baseada em valor intrínseco e margem de segurança atua como um mecanismo eficiente de exploração de ineficiências de precificação que transcendem a estrutura multifatorial padrão do mercado brasileiro.
 
 \end{resumodissertacao}
 
 \begin{abstractdissertacao}
 
-Write a concise abstract in English with the research problem, objective,
-methods, main results, and contribution of the dissertation.
+  The superior performance of value investment strategies has been extensively documented in the international financial literature. Although Fama and French (1992) do not explicitly adopt Benjamin Graham's original framework, their multi-factor asset pricing models provide a robust explanation for the persistent excess returns observed in portfolios composed of undervalued stocks. In particular, compensation for exposure to systematic risks—such as size and value offers an economic rationale consistent with the underlying principles of value investing.
+
+This dissertation examines the performance of equity portfolios constructed in the Brazilian stock market between 2015 and 2025. The asset selection follows Graham's fundamentalist criteria, empirically adapted to the Brazilian reality in line with Palazzo (2018), with the addition of a minimum Margin of Safety requirement of 33% relative to the estimated intrinsic value. Portfolio performance is evaluated using the Capital Asset Pricing Model (CAPM) and a sequence of multi-factor asset pricing models, including the Fama–French three-factor model, the Carhart four-factor model, and a five-factor model based on NEFIN risk factors, covering market, size, value, momentum, and investment.
+
+Empirical results indicate that the portfolio based on Graham's criteria presents a defensive exposure to market fluctuations and a pronounced sensitivity to the size factor (SMB), suggesting that the strategy is strongly associated with the risk of small-cap companies in the Brazilian market. Although the portfolios exhibit superior performance in terms of accumulated returns and risk-adjusted metrics, such as the modified Sharpe Ratio, the persistence of statistically significant alphas in multi-factor regressions indicates that such excess returns are not fully explained by exposure to systematic risk factors.
+
+Overall, this study contributes to the literature by integrating classic Value Investing principles, the Margin of Safety criterion, and contemporary multi-factor pricing models within the Brazilian context. The results reaffirm the relevance of Graham’s framework while clarifying the underlying sources of value portfolio returns, demonstrating that their superior performance is not solely derived from exposure to traditional systematic risks, but also from the capture of persistent abnormal returns. The statistical significance of the intercept (Alpha) across all estimated models, including the most comprehensive five-factor specification, suggests that the asset selection strategy based on intrinsic value and margin of safety acts as an efficient mechanism for exploiting pricing inefficiencies that transcend the standard multi-factor structure of the Brazilian market.
 
 \end{abstractdissertacao}
 
@@ -203,45 +212,379 @@ Nas próximas linhas, você escreverá as seções da sua dissertação.
 
 # Introdução {#sec-introducao}
 
-Escreva aqui a introdução da dissertação.
+O Value Investing, originado pelos estudos seminais de Benjamin Graham na década de 1930, permanece como uma das abordagens mais resilientes e documentadas na literatura financeira global. O princípio central desta filosofia reside na aquisição de ativos negociados a preços substancialmente inferiores ao seu valor intrínseco, estabelecendo o que @graham2003intelligent denominam "Margem de Segurança" — um anteparo contra incertezas de mercado e erros de estimativa. Investidores, como Warren Buffett, expandiram essa tese ao associar o investimento em valor à seleção de negócios com forte geração de caixa e governança sólida, independentemente da volatilidade de curto prazo. Empiricamente, a literatura internacional, capitaneada por @fama1992cross, oferece suporte à tese de que carteiras fundamentadas em características de valor tendem a superar o mercado no longo prazo.
+
+A avaliação de tais estratégias evoluiu significativamente desde a introdução do Alfa de @Jensen1968. Inicialmente fundamentada no Capital Asset Pricing Model (CAPM) de @Sharpe1964, a mensuração de retornos excedentes passou a ser questionada conforme novas evidências demonstraram as limitações do modelo em explicar variações de retorno através apenas do risco sistemático (Beta). Em resposta, surgiram os modelos multifatoriais @FamaFrench2015, @carhart1997persistence que oferecem maior capacidade explicativa ao considerar fatores como tamanho, valor, momento e iliquidez. No contexto brasileiro, o Núcleo de Estudos em Finanças da USP (NEFIN) consolidou essa abordagem ao adaptar tais fatores às especificidades do mercado local, fornecendo uma base rigorosa para o apreçamento de ativos no país.
+
+Sob esta ótica, a presente pesquisa tem como objetivo central analisar o desempenho de carteiras de ações construídas com base na fórmula de valor intrínseco de Graham, empiricamente adaptada ao mercado brasileiro, a fim de investigar se sua performance decorre de retornos anormais (alfa) ou de exposições a fatores de risco sistemáticos. Especificamente, busca-se: (i) construir portfólios incorporando a exigência de uma Margem de Segurança mínima; (ii) avaliar métricas de desempenho ajustadas ao risco, como o Índice de Sharpe Modificado; (iii) estimar modelos multifatoriais de cinco fatores (NEFIN) para identificar exposições a risco e a presença de retornos anormais; e (iv) distinguir se os resultados observados derivam de ineficiências de mercado ou de compensações por risco sistemático. A hipótese central ($H_1$) é que a aplicação sistemática deste critério gera retornos superiores aos filtros tradicionais adaptados por @palazzo2018carteiras no período analisado.
+
+Neste contexto o presente estudo estrutura-se em janelas temporais distintas para garantir a robustez da análise: o horizonte de longo prazo entre abril de 2015 e novembro de 2025 ($C_A$) , e dois subperíodos que capturam diferentes ciclos de mercado — de abril de 2015 a março de 2020 ($C_B$) e de abril de 2020 a novembro de 2025 ($C_C$). Adicionalmente, analisa-se uma estratégia de recomposição anual ($C_D$) no período integral para verificar a consistência da metodologia frente à ciclicidade do mercado nacional.
+
+Os resultados descritivos indicam uma superioridade expressiva da estratégia em comparação à carteira de mercado (NEFIN). No período acumulado total ($C_A$), a carteira obteve um retorno real de 214,45% (11,34% ao ano), superando substancialmente os 71,14% do mercado. A estratégia de recomposição anual ($C_D$) apresentou resultados ainda mais contundentes, atingindo um retorno acumulado de 394,45% (16,16% ao ano). A eficiência da gestão é corroborada pelo Índice de Sharpe Modificado, que para a carteira de recomposição anual atingiu 1,34, evidenciando uma relação retorno-risco superior ao benchmark de mercado, que registrou apenas 0,12 no mesmo período.
+
+Para determinar a origem dessa performance, foram estimados modelos de apreçamento de complexidade crescente, do CAPM ao modelo de 5 fatores do NEFIN. As evidências revelam que a carteira gerou um alfa estatisticamente significativo em todos os modelos testados. Para a estratégia de recomposição anual, o alfa situou-se entre 0,8% e 1,0% ao mês , mantendo sua significância mesmo na especificação mais robusta de 5 fatores. Embora fatores como tamanho (SMB), com coeficiente de 0,253 no modelo de 3 fatores , e iliquidez (IML), com coeficiente de 0,300 no modelo de 5 fatores , contribuam para explicar a variância dos retornos — elevando o $R^2$ ajustado para 0,794  —, eles não anulam o retorno anormal gerado pela seleção fundamentalista. Isso sugere que a margem de segurança de Graham capturou anomalias de preço que transcendem os prêmios de risco sistemáticos tradicionais do mercado brasileiro
+
+Além desta introdução, o presente trabalho está estruturado em quatro partes adicionais. A @sec-revisao apresenta a fundamentação teórica e a revisão da literatura sobre Value Investing e modelos de apreçamento. A @sec-metodologia detalha os critérios de seleção de Graham adaptados ao mercado brasileiro e os procedimentos estatísticos adotados. Na @sec-resultados, são discutidas as evidências empíricas e os testes de diagnóstico dos modelos multifatoriais. Por fim, a @sec-conclusao sintetiza as principais contribuições do estudo e sugere caminhos para pesquisas futuras.
+
 
 
 
 
 # Revisão da Literatura {#sec-revisao}
 
-Escreva aqui a seção de revisão da literatura. 
+## Benjamin Graham, Valor Intrínseco e Margem de Segurança
 
-Use subseções para organizar o conteúdo, caso necessário e desejável.
+Benjamin Graham é considerado o pai do Value Investing por estabelecer princípios fundamentais para a avaliação de ações com base em seus fundamentos econômicos e contábeis. Em sua obra "The Intelligent Investor", @graham2003intelligent, argumenta que o mercado, movido por ciclos de otimismo e pessimismo, frequentemente precifica ativos de forma desconectada de seu valor econômico subjacente. Essa premissa dá origem a duas contribuições essenciais: o conceito de valor intrínseco e a Margem de Segurança. Graham ilustra essa dinâmica através da figura do 'Sr. Mercado', um sócio imaginário cujas oscilações emocionais — entre o pessimismo extremo e o otimismo eufórico — criam as janelas de oportunidade para o investidor defensivo comprar ativos com desconto.
 
-Caso necessário, é possível e desejável apresentar os conceitos ou 
-modelos teóricos relevantes nesta seção, ao invés de criar uma 
-seção para conter um referencial teórico. 
+O valor intrínseco pode ser definido como a estimativa do valor econômico de uma empresa com base em sua capacidade futura de geração de caixa, patrimônio, lucro e outros indicadores que refletem seu desempenho operacional. Trata-se de uma medida subjetiva, mas fundamentada, que permite ao investidor identificar discrepâncias entre o preço de mercado e o verdadeiro valor da empresa @damodaran2012investment.
 
+Complementarmente, a Margem de Segurança protege o investidor contra erros de estimativa e eventos adversos. @graham2003intelligent, a compra de ações apenas quando seu preço se encontra substancialmente abaixo do valor intrínseco reduz a probabilidade de perdas permanentes de capital. Estudos recentes reforçam que essa proteção é particularmente relevante em mercados emergentes, onde níveis mais elevados de incerteza podem gerar maior volatilidade dos preços @rossijunior2022filtros.
+
+Além do critério de preço, Graham propõe um conjunto de filtros quantitativos que funcionam como uma "camada de solvência", garantindo que o investidor selecione apenas empresas com robustez financeira. Esses filtros consideram métricas como a relação Preço/Lucro (P/L), a relação Preço/Valor Patrimonial (P/VP), o endividamento controlado e a consistência nos resultados passados. Tais critérios inspiraram inúmeras adaptações na literatura de investimentos, consolidando o uso de múltiplos fundamentalistas como ferramentas de triagem na B3. É importante notar que esses múltiplos, embora clássicos, guardam estreita relação com os fatores de risco sistemático contemporâneos, como o fator Valor (HML), permitindo que a estratégia de Graham seja testada sob o rigor dos modelos multifatoriais modernos..
+
+Neste trabalho, utiliza-se uma adaptação desses filtros para o contexto brasileiro, aliada à exigência de uma Margem de Segurança mínima de 33% em relação ao valor intrínseco estimado. Esta métrica de 33% resgata a recomendação clássica de Graham de adquirir ativos por até dois terços do seu valor calculado, conferindo ao modelo a prudência necessária para absorver o prêmio de risco país e eventuais revisões negativas nas projeções de lucros. Tal abordagem permite diferenciar ativos que são apenas “aparentemente baratos” de oportunidades genuínas de investimento em valor, onde o risco de desvalorização é minimizado pela solidez dos fundamentos e pelo desconto no preço de entrada.
+
+Em síntese, a filosofia de Graham fornece a base conceitual que sustenta este estudo, orientando tanto o processo de seleção de ativos quanto a interpretação dos resultados empíricos em termos de risco, retorno e proteção contra assimetria de mercado.
+ 
+## Hipotese de Mercados Eficientes 
+
+A Hipótese dos Mercados Eficientes (HME) postula que os preços dos ativos financeiros refletem plenamente todas as informações disponíveis, de modo que o preço observado em mercado constitui a melhor estimativa possível de seu valor fundamental. Assim, eventuais desvios entre o preço de mercado e o valor intrínseco tenderiam a ser rapidamente eliminados por meio de operações de arbitragem, conduzindo à convergência dos preços @Fama1970. Tradicionalmente, essa hipótese é segmentada em três níveis: fraca (preços refletem dados históricos), semiforte (preços refletem todas as informações públicas, incluindo balanços) e forte (preços refletem inclusive informações privilegiadas). O Value Investing de Graham fundamenta-se na premissa de que a eficiência semiforte é imperfeita, permitindo que a análise criteriosa de demonstrações contábeis identifique ativos precificados incorretamente.
+
+A HME fundamenta-se em um conjunto de pressupostos teóricos restritivos, como a existência de concorrência perfeita, racionalidade plena dos agentes e ausência de fricções de mercado. Contudo, prevalece o resultado central do modelo de passeio aleatório (random walk), segundo o qual as variações nos preços são imprevisíveis e independentes de variações passadas @Cunningham1994. Críticos da HME argumentam, entretanto, que existem limites à arbitragem, como custos de transação e restrições de liquidez, além de vieses cognitivos que levam a reações exageradas (overreaction) ou insuficientes (underreaction) a novas notícias, criando janelas de oportunidade para estratégias de valor.
+
+De acordo com a HME, ganhos extraordinários no mercado acionário não decorreriam da exploração sistemática de informações públicas, mas apenas de realocações aleatórias de portfólio. Nesse contexto, não haveria justificativa econômica para o dispêndio de recursos na análise de informações públicas, uma vez que estas já estariam incorporadas aos preços @Fama1970. A suposição central de simetria informacional elimina, portanto, a possibilidade de ganhos extraordinários persistentes.
+
+Nesta perspectiva, a existência de Alfas positivos e estatisticamente significativos em modelos multifatoriais — como o retorno acumulado de 394,45% observado na estratégia de recomposição anual deste estudo  — representaria uma "anomalia" de mercado. Tal evidência sugere que o risco sistemático não explica integralmente a formação de preços no contexto brasileiro, abrindo espaço para a validade da análise fundamentalista como mecanismo de captura de ineficiências persistentes.
+
+## Estudos Internacionais e Modelos Multifatoriais
+
+A partir da década de 1990, os estudos de @fama1992cross desafiaram a hegemonia do CAPM ao demonstrarem que o risco sistemático (Beta) não era capaz de explicar isoladamente a variação dos retornos transversais das ações. Os autores introduziram o modelo de três fatores, incorporando o efeito tamanho (SMB – Small Minus Big) e o efeito valor (HML – High Minus Low). Sob a ótica acadêmica, o fator HML sugeria que o prêmio de valor seria uma compensação pelo "risco de estresse financeiro" (distress risk) inerente a empresas com baixos múltiplos de mercado.
+
+Posteriormente, @FamaFrench2015 expandiram o arcabouço para cinco fatores, adicionando a lucratividade (RMW – Robust Minus Weak) e o nível de investimento (CMA – Conservative Minus Aggressive). Essa evolução representou uma aproximação teórica da academia aos preceitos de qualidade defendidos por Graham, reforçando a premissa de que os fundamentos contábeis exercem papel determinante na precificação de ativos e na captura de retornos excedentes no longo prazo @HouXueZhang2020.
+
+Entretanto, subsiste uma distinção conceitual crítica entre a definição acadêmica de “Valor” e a filosofia de Benjamin Graham. Enquanto o fator HML baseia-se estritamente em um múltiplo relativo (geralmente book-to-market), a abordagem de @graham2003intelligent preconiza uma avaliação multidimensional. Para Graham, o valor não é definido apenas pelo preço baixo, mas pela conjunção de múltiplos fundamentalistas atrativos com indicadores de solvência, estabilidade de lucros e, primordialmente, o cálculo do valor intrínseco com Margem de Segurança. Consequentemente, empresas classificadas como "valor" por modelos estatísticos podem ser meras "armadilhas de valor" (value traps) — ativos baratos devido à deterioração estrutural de seus negócios — que seriam rejeitados pelo rigor dos filtros de Graham @GrayCarlisle2013.
+
+Essa divergência é explorada por @AsnessFrazziniPedersen2019, que demonstram que diferentes métricas de valor geram exposições a riscos distintos. De forma análoga, @PenmanReggianiRichardson2018 argumentam que medidas contábeis isoladas são insuficientes para avaliar a sustentabilidade econômica, sugerindo que o retorno excedente pode advir da captura de anomalias de precificação não mapeadas pelos fatores de risco tradicionais.
+
+Neste trabalho, o uso combinado do CAPM e do modelo multifatorial baseado nos fatores do NEFIN permite investigar se o desempenho superior das estratégias de Graham decorre de uma exposição passiva a prêmios de risco conhecidos ou se representa a captura de um Alfa persistente. Conforme observado nos resultados deste estudo, a manutenção de alfas estatisticamente significativos encontrado no modelo de 5 fatores para a carteira de recomposição anual sugere que o Value Investing no Brasil atua como uma anomalia de mercado que transcende as explicações de risco sistemático da literatura multifatorial contemporânea
+
+
+## Estudos brasileiros sobre Value Investing
+
+No Brasil, a produção acadêmica dedicada ao Value Investing tem evoluído de forma consistente, acompanhando o interesse do mercado doméstico por estratégias fundamentalistas. Inicialmente, os trabalhos focaram na transposição direta dos filtros quantitativos de Benjamin Graham para a realidade da B3. Progressivamente, a literatura nacional incorporou adaptações metodológicas necessárias ao contexto emergente, como ajustes em múltiplos de preço e a introdução de modelos de precificação multifatoriais para validar retornos anormais.
+
+As iniciativas pioneiras de @salgueiro2007comparacao e @pinheiro2009value demonstraram a eficácia dos filtros de Graham no mercado brasileiro. Ambos os autores observaram desempenhos acumulados expressivos (646% e 566%, respectivamente), superando amplamente o Ibovespa no início da década de 2000. Esses estudos consolidaram a percepção de que filtros de solvência e rentabilidade passados poderiam gerar retornos excedentes mesmo em ambientes de alta volatilidade.
+
+Aprofundando essa análise, @palazzo2018carteiras realizaram uma análise empírica robusta (2005–2015), adaptando os sete filtros clássicos de Graham para evitar a simples transposição dos parâmetros americanos. Os autores identificaram que critérios de liquidez corrente e consistência nos lucros foram os mais determinantes para a performance, resultando em carteiras com Alfas de Jensen positivos e Betas inferiores a 1,00. Em contrapartida, os filtros referentes ao porte mínimo da empresa e ao múltiplo P/L isolado mostraram-se irrelevantes, uma vez que sua exclusão não alterou a composição ou o desempenho das carteiras. Curiosamente, os filtros relacionados ao pagamento contínuo de dividendos, ao crescimento decenal dos lucros e ao produto P/L x P/VPA, que apresentaram bom desempenho quando testados isoladamente, manifestaram um efeito negativo na performance quando utilizados de forma conjunta. Na sequência dessa linha de pesquisa, @rodrigues2021estrategia avançaram ao propor a hierarquização desses filtros, priorizando aqueles com maior poder preditivo e utilizando benchmarks mais rigorosos, como o CDI e o IBrX.
+
+A literatura nacional também explorou variações modernas do investimento em valor, notadamente a Magic Formula de Joel Greenblatt. @zeidler2014magic introduziu a estratégia no Brasil, demonstrando que a combinação de ROIC e Earnings Yield gerava carteiras com retornos anormais e menor risco sistemático. Estudos subsequentes de @milane2016value e @conceicao2021graham validaram a robustez dessa abordagem em diferentes horizontes e tamanhos de carteira, reforçando a ideia de que a integração entre valor relativo e qualidade operacional (rentabilidade) é um mecanismo eficiente de seleção de ativos na B3.
+
+Recentemente, a pesquisa brasileira passou a focar na dinâmica das carteiras e em modelos de apreçamento mais complexos. @rossijunior2022filtros introduziu o conceito de rebalanceamento periódico semestral, demonstrando que a atualização sistemática das carteiras supera o modelo Buy and Hold ao forçar a convergência contínua entre preço e fundamentos.
+
+No âmbito da validação estatística, @domingues2022value e @barros2024value elevaram o rigor das análises ao empregar modelos multifatoriais para comparar as estratégias de Graham, Greenblatt e Piotroski. @domingues2022value destacou a superioridade da estratégia de Graham (36,14% ao ano), enquanto @barros2024value propuseram o uso de rankings setoriais para lidar com a heterogeneidade da B3. Por fim, @viana2024dividend expandiu a discussão para a segurança dos proventos com a metodologia Big Safe Dividends (BSD), provando que filtros de persistência de dividendos são fontes consistentes de Alfa.
+
+Com base nessas contribuições, observa-se uma trajetória de amadurecimento da literatura nacional, que passou a considerar de maneira crescente os fundamentos contábeis e financeiros na avaliação de ações de valor no Brasil. Inserindo-se nessa evolução, o presente estudo busca integrar, em um arcabouço único, os critérios clássicos de Graham, a aplicação explícita da Margem de Segurança e a análise de fatores de risco amplamente reconhecidos pela literatura de apreçamento de ativos.
+
+Para tanto, a investigação não se limita ao modelo tradicional, mas emprega uma sequência de complexidade crescente que inclui o Capital Asset Pricing Model (CAPM), o modelo de três fatores de Fama-French (mercado, tamanho e valor), o modelo de quatro fatores de Carhart (incluindo momentum) e, primordialmente, o modelo de cinco fatores baseado no NEFIN, que contempla as variáveis de mercado, tamanho (SMB), valor (HML), momento (WML) e investimento/iliquidez (IML).
+
+
+
+::: {.landscape}
+
+```{r}
+#| label: tbl-1
+#| tbl-cap: "Estudos sobre Value Investing no Brasil e a Utilização do Conceito de Valor Intrínseco."
+
+# carrega pacotes necessários
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+
+
+tab01 <- tribble(
+  ~`Autor(es)`, ~`Período`, ~`Objetivo`, ~`Resultados Principais`, ~`Valor Intrínseco`,
+  "Salgueiro (2007)", "2000–2006", "Aplicação dos filtros de Graham", "Retorno de 646% vs 227% do Ibovespa", "Filtros tradicionais como proxy do valor",
+  "Pinheiro & Passos (2009)", "2000–2007", "Filtros aderentes à obra de Graham", "Retorno de 566% vs 219% do Ibovespa", "Estrutura fiel à proposta original; sem cálculo direto",
+  "Almeida et al. (2011)", "1997–2011", "Filtros via quartis", "Metade das carteiras superou o Ibovespa", "Múltiplos compatíveis; sem cálculo direto",
+  "Holloway (2012)", "2008–2011", "Permanência em fundos", "ROA, lucros estáveis e margem bruta relevantes", "Aplicação indireta; fundamentos ligados ao valor",
+  "Palazzo et al. (2013)", "2003–2012", "Teste dos filtros", "Porte, liquidez e lucros consistentes foram mais eficazes", "Filtros como aproximação; sem métrica formal",
+  "Holloway (2013)", "2008–2011", "Seleção por fundamentos", "ROA, lucros estáveis e margem bruta decisivos", "Alinhado à lógica do valuation",
+  "Zeidler (2014)", "2002–2014", "Magic Formula", "Todas as carteiras superaram o Ibovespa", "Valor implícito: ROIC + earnings yield",
+  "Galdi & Lima (2016)", "2001–2011", "PEAD + filtros", "Surpresa de lucros melhora seleção", "Proxy de subavaliação; aplicação indireta",
+  "Palazzo et al. (2018)", "2005–2015", "Adaptação dos filtros", "Lucros consistentes e liquidez se destacaram", "Sem cálculo direto; reforça fundamentos",
+  "Almeida & Sales (2019)", "2009–2018", "Indicadores no IBrX-100", "P/L, P/VPA e VarLL entre os mais relevantes", "Proxies estatísticos; sem estimação formal",
+  "Rodrigues et al. (2021)", "2010–2019", "Hierarquização de filtros", "Melhor seleção com ranking; dividendos menos relevantes", "Valuation implícito; sem fórmula unificada",
+  "Conceição (2021)", "2006–2020", "Magic Formula e carteira", "Todas as carteiras superaram o benchmark", "Aproximação objetiva de valor",
+  "Batista (2022)", "2010–2021", "Graham vs. Magic", "Magic teve retornos anormais; ciclo relevante", "Comparação entre métricas de valor",
+  "Rossi Jr. (2022)", "2015–2020", "Rebalanceamento + setor", "Melhor desempenho ajustado ao risco", "Aproximação dinâmica entre preço e fundamentos"
+)
+
+# Cria a tabela usando o pacote kableExtra
+tab01 %>%
+  kable("latex",
+    booktabs = TRUE, 
+    longtable = TRUE,
+  ) %>%
+  kable_styling(
+    font_size = 8,
+    full_width = FALSE,
+    latex_options = c("repeat_header", "scale_down", "hold_position")) %>%
+  row_spec(0, bold = TRUE) %>%  # Linha 0 = cabeçalho em negrito
+  column_spec(3:5, width = "3cm")
+```
+
+::: 
+
+
+Fonte: elaborado pelo autor.
 
 
 
 # Metodologia {#sec-metodologia}
 
 
-Escreva aqui a seção sobre a metodologia
+Esta pesquisa adota uma abordagem quantitativa aplicada ao mercado acionário brasileiro, analisando o desempenho de uma estratégia de Value Investing fundamentada na filosofia de Benjamin Graham. O objetivo é investigar se carteiras formadas por ações subavaliadas, selecionadas mediante a aplicação de filtros fundamentalistas e margem de segurança, apresentam retornos superiores ao mercado após o ajuste ao risco.
 
-Utilize as subseções que forem necessárias para detalhar os procedimentos 
-metodológicos adotados, incluindo informações sobre os dados utilizados.
+## Universo de Análise e Coleta de Dados
+
+O universo amostral contempla 366 empresas listadas na B3, com dados extraídos da plataforma Economatica. Para mitigar o viés de sobrevivência, foram incluídas empresas deslistadas ao longo do período, conforme as recomendações de @BrownGoetzmannIbbotson1995. A base de dados exclui:
+
+(a) Companhias do setor financeiro, devido à natureza distinta de seus demonstrativos contábeis;
+
+(b) Ativos com negociação em menos de 90% dos pregões do período, garantindo liquidez mínima para a replicabilidade da estratégia;
+
+(c) Ativos com informações inconsistentes ou incompletas.
+
+Os preços e indicadores foram ajustados por eventos societários (dividendos, JCP, splits e bonificações) para refletir o retorno real ao acionista e permitir a comparabilidade dos múltiplos fundamentalistas.
+
+## Preparação dos Fatores de Risco (NEFIN)
+
+Para a estimação dos modelos multifatoriais, foram utilizados os fatores de risco diários disponibilizados pelo Núcleo de Estudos em Finanças (NEFIN-USP), abrangendo o prêmio de risco de mercado ($R_m - R_f$), tamanho (SMB), valor (HML), momentum (WML) e iliquidez (IML).Os dados diários foram agregados mensalmente por meio de composição geométrica. Esse procedimento é metodologicamente superior à soma aritmética, pois evita distorções em séries de retornos simples e assegura a consistência temporal com os retornos das carteiras construídas. Após o emparelhamento rigoroso com o calendário do NEFIN, obteve-se uma base consolidada com 128 observações mensais (abril de 2015 a novembro de 2025)
+
+## Formação e Tipologia das Carteiras
+
+As carteiras foram construídas sob uma estratégia buy-and-hold com ponderação igualitária (equally weighted), utilizando ativos que satisfizessem os filtros de Graham e uma Margem de Segurança mínima de 33% em relação ao valor intrínseco estimado. Para garantir a robustez, analisaram-se quatro configurações:Carteira $C_A$ (Longo Prazo): Observada de abril/2015 a novembro/2025 (128 meses).Carteira $C_B$ (Ciclo de Baixa/Estabilidade): Recorte de abril/2015 a março/2020 (60 meses).Carteira $C_C$ (Ciclo de Alta/Recuperação): Recorte de abril/2020 a novembro/2025 (68 meses).Carteira $C_D$ (Recomposição Anual): Estratégia dinâmica com rebalanceamento anual no período integral (128 meses)
+
+## Modelos de Avaliação e Testes de Diagnóstico
+
+O desempenho foi avaliado por métricas acumuladas e pelo Índice de Sharpe Modificado, que utiliza o Value at Risk (VaR) para capturar riscos de cauda típicos de mercados emergentes.Para a identificação de retornos anormais (Alfa), estimaram-se modelos de complexidade crescente, culminando na especificação de cinco fatores do NEFIN:
+$$(R_{it} - R_{ft}) = \alpha_i + \beta_i Mkt_t + s_i SMB_t + h_i HML_t + w_i WML_t + l_i IML_t + \epsilon_{it}$$As regressões foram validadas por testes de diagnóstico para assegurar a consistência dos estimadores, incluindo os testes de White (heterocedasticidade), Breusch-Godfrey (autocorrelação), RESET (especificação) e Shapiro-Wilk (normalidade dos resíduos).
+
+
+
+```{r}
+#| label: tbl-2
+#| tbl-cap: "Comparação entre os filtros de Graham (2007) e Palazzo et al. (2018)."
+#| echo: false
+
+# Usar data.frame em vez de tribble para melhor controle
+tab02 <- data.frame(
+  Numero = c(1, 2, 3, 4, 5, 6, 7),
+  Graham = c(
+    "Tamanho apropriado: receita mínima de US\\$ 100 milhões para empresas industriais e ativos totais de US\\$ 50 milhões para concessionárias.",
+    "Condição financeira forte: liquidez corrente (ativos circulantes ÷ passivo circulante) maior que 2; dívida de longo prazo inferior ao patrimônio líquido.",
+    "Dividendos ininterruptos por pelo menos 20 anos.",
+    "Sem prejuízos nos últimos 10 anos.",
+    "Crescimento mínimo de 1/3 no lucro por ação (LPA) nos últimos 10 anos.",
+    "P/L (Preço sobre Lucro) não deve exceder 15 vezes a média dos lucros dos últimos 3 anos.",
+    "P/VPA (Preço sobre Valor Patrimonial) não deve ser maior que 1{,}5."
+  ),
+  Palazzo = c(
+    "Receita operacional bruta anual ou anualizada superior a R\\$ 300 milhões.",
+    "Liquidez corrente superior a 1{,}22.",
+    "Dividendos ininterruptos por pelo menos 5 anos.",
+    "Lucros positivos nos últimos 5 anos.",
+    "Crescimento de lucros de pelo menos 2{,}66\\% ao ano.",
+    "P/L inferior a 7{,}0.",
+    "P/VPA inferior a 1{,}0."
+  )
+)
+
+# Nomear as colunas adequadamente
+colnames(tab02) <- c("Nº", "Critérios de Graham (2007)", "Critérios de Palazzo et al. (2018)")
+
+# Criar a tabela com formatação adequada
+tab02 %>%
+  kable("latex", 
+        booktabs = TRUE, 
+        align = c("c", "l", "l"),  # Alinhamento simples
+        escape = FALSE) %>%
+  kable_styling(
+    latex_options = c("hold_position"),
+    font_size = 11,  # Reduzir tamanho da fonte
+    full_width = TRUE  # Usar largura total disponível
+  ) %>%
+  row_spec(0, bold = TRUE) %>%  # Cabeçalho em negrito
+  column_spec(1, width = "1cm") %>%  # Largura da coluna de números
+  column_spec(2, width = "6.5cm") %>%  # Largura da coluna Graham
+  column_spec(3, width = "6.5cm")     # Largura da coluna Palazzo
+```
+
+## Critérios fundamentais de Graham adaptados ao Brasil
+
+Foram aplicados filtros inspirados em Graham, com adaptações sugeridas por @palazzo2018carteiras para o contexto brasileiro, incluindo:
+
+1. **Receita operacional bruta**
+2. **Liquidez Corrente > 1,22**
+3. **Dividendos Ininterruptos por 5 anos **
+4. **Lucros positivos nos últimos 5 anos **
+5. **Crescimento dos lucros **
+6. **P/L < 15**
+7. **P/VPA < 1,5**
+8. **Valor Intrínseco e Margem de Segurança**
+
+
+
+### Receita operacional bruta
+
+Com o objetivo de estabelecer um critério objetivo para a classificação de grandes empresas, adotou-se como referência a legislação federal brasileira, especificamente o artigo 3º da Lei nº 11.638, de 28 de dezembro de 2007. De acordo com esse dispositivo legal, são consideradas grandes empresas aquelas que apresentam receita operacional bruta anual, ou anualizada, superior a R$ 300.000.000,00 (trezentos milhões de reais).
+
+### Liquidez Corrente ≥ 1,22
+
+Os indicadores de liquidez são amplamente utilizados para avaliar a capacidade financeira de uma empresa em honrar seus compromissos no curto prazo. Conforme destacado por @assaf2002financas, esses indicadores permitem analisar a situação financeira da firma frente às suas obrigações correntes. Dentre eles, a liquidez corrente é um dos mais empregados na análise econômico-financeira, sendo calculada pela razão entre o ativo circulante e o passivo circulante, conforme a expressão:
+
+Índice de Liquidez Corrente = Ativo Circulante / Passivo Circulante
+
+Esse índice expressa a capacidade da empresa de liquidar suas obrigações de curto prazo por meio da realização de seus ativos circulantes em uma determinada data. Sob o pressuposto do princípio contábil da continuidade, entende-se que os ativos convertidos em caixa são continuamente substituídos ao longo do tempo, em maior ou menor intensidade, a depender do nível de vendas e da gestão dos prazos médios de recebimento e pagamento.
+
+Segundo @securato2002gestao, um patamar considerado satisfatório para o índice de liquidez corrente é igual ou superior a 1, critério compatível com a noção de capital circulante líquido positivo. @assaf2002financas corrobora essa interpretação ao afirmar que índices superiores a 1 indicam uma posição financeira mais confortável no curto prazo. No entanto, conforme ressalta @securato2002gestao, níveis excessivamente elevados de liquidez não implicam, necessariamente, maior eficiência na gestão financeira, podendo refletir alocação ineficiente de recursos ou excesso de ativos de baixa rentabilidade.
+
+No contexto do value investing, @graham2003intelligent propôs, como critério adicional de segurança financeira, que as empresas apresentassem liquidez corrente igual ou superior a 2, com o objetivo de assegurar ampla capacidade de honrar obrigações de curto prazo e reduzir o risco de perdas permanentes do capital investido. Contudo, a aplicação direta desse patamar ao mercado brasileiro mostra-se excessivamente restritiva, reduzindo de forma significativa o universo de ativos elegíveis.
+
+Ao adaptar empiricamente os filtros de Graham à realidade da B3, @palazzo2018carteiras identificou que a mediana da liquidez corrente das empresas brasileiras situava-se em torno de 1,22, refletindo características estruturais distintas daquelas observadas em mercados desenvolvidos. Adicionalmente, os resultados apresentados por Palazzo indicam que, quando aplicado de forma isolada, o filtro de liquidez corrente apresentou desempenho inferior em termos de retorno ajustado ao risco, evidenciado por índices de Sharpe negativos, sugerindo que esse critério não deve ser interpretado como um fator gerador direto de retorno, mas sim como um filtro de qualidade financeira.
+
+Dessa forma, neste estudo, a adoção do ponto de corte de 1,22 justifica-se por sua função como critério de solvência mínima, preservando o princípio de segurança defendido por Graham, ao mesmo tempo em que incorpora uma adaptação metodológica empiricamente fundamentada e compatível com as especificidades do mercado acionário brasileiro. Essa combinação de métricas busca identificar empresas negociadas a preços descontados e, simultaneamente, financeiramente sólidas, reduzindo o risco de seleção de companhias com deterioração operacional, sem impor restrições excessivas ao universo amostral.
+
+
+### Dividendos Ininterruptos por 5 anos 
+
+
+Graham recomendava a utilização de um horizonte temporal mínimo de 20 anos como critério de avaliação da consistência dos resultados das empresas, de forma a assegurar estabilidade financeira e reduzir a probabilidade de selecionar firmas com desempenho meramente circunstancial. No entanto, a aplicação direta desse horizonte ao mercado brasileiro mostrou-se excessivamente restritiva, especialmente considerando as transformações estruturais, institucionais e contábeis observadas no período recente. Diante desse contexto, @palazzo2018carteiras propôs a redução do horizonte temporal para cinco anos, argumentando que esse intervalo representa um compromisso metodológico mais adequado à realidade da B3. Ao adotar o mesmo período mínimo de cinco anos tanto para a exigência de lucros consecutivos quanto para a seleção de empresas com histórico consistente de pagamento de dividendos, busca-se evitar a inclusão de companhias que, embora tenham distribuído dividendos à custa de reservas de lucros, não apresentaram lucratividade recorrente, bem como aquelas que obtiveram lucros, mas não os converteram em remuneração ao acionista. Dessa forma, o critério de cinco anos preserva o princípio de consistência defendido por Graham, ao mesmo tempo em que incorpora uma adaptação empírica compatível com as especificidades do mercado brasileiro.
+
+
+### Lucros positivos nos últimos 5 ano
+
+Um dos pilares centrais do value investing reside na estabilidade dos resultados das empresas ao longo do tempo, refletindo sua capacidade de resistir a choques decorrentes dos ciclos econômicos. Nesse sentido, a análise empírica conduzida por @palazzo2018carteiras evidencia que a exigência de lucros ininterruptos constitui um critério relevante na seleção de ativos sob a ótica fundamentalista. Ao avaliar diferentes horizontes temporais, o autor demonstra que a adoção de um período mínimo de cinco anos de lucratividade contínua representa um equilíbrio adequado entre rigor analítico e viabilidade empírica no mercado brasileiro. Os resultados obtidos em seu estudo indicam que o filtro de lucros positivos nos últimos cinco anos, quando aplicado de forma isolada, foi capaz de gerar carteiras com desempenho ajustado ao risco superior ao do Ibovespa, conforme mensurado pelo índice de Sharpe, além de apresentar menor exposição ao risco sistêmico. Adicionalmente, quando esse filtro foi removido de uma seleção que contemplava os demais critérios fundamentais, observou-se deterioração do desempenho das carteiras, evidenciada pela redução do índice de Sharpe e pelo aumento do beta. Tais evidências reforçam a relevância do critério de lucratividade consistente como elemento central na aplicação do value investing ao contexto brasileiro, corroborando a adaptação metodológica proposta por Palazzo em relação às recomendações originais de Graham.
+
+
+### Crescimento dos lucros 
+
+@palazzo2018carteiras demonstrou empiricamente que o filtro 5, associado à exigência de crescimento decenal dos lucros de pelo menos 30%, apresentou um comportamento ambíguo na construção das carteiras. Quando aplicado de forma isolada, esse critério foi capaz de gerar resultados significativamente superiores ao Ibovespa, tanto em termos de índice de Sharpe quanto de alfa, sugerindo que o crescimento consistente dos lucros pode estar associado à geração de retornos excedentes. Contudo, ao ser removido isoladamente de um modelo que incorporava simultaneamente todos os demais filtros fundamentalistas, observou-se uma melhora no desempenho ajustado ao risco das carteiras. Tal evidência indica que a imposição de um critério rigoroso de crescimento contínuo dos lucros ao longo de um horizonte de dez anos pode introduzir restrições excessivas ao processo de seleção de ativos no mercado brasileiro, reforçando a necessidade de adaptações do modelo original de Graham às especificidades institucionais e macroeconômicas do país.
+
+Diante dessas evidências, e considerando adicionalmente o contexto macroeconômico do período de coleta de dados deste estudo — caracterizado por fases prolongadas de desaceleração econômica — a aplicação do filtro de crescimento decenal de lucros mostra-se particularmente limitada. Em ambientes de mercado em baixa, a ocorrência de crescimento expressivo e contínuo dos lucros ao longo de longos horizontes temporais torna-se rara, o que compromete a viabilidade empírica do filtro e reduz de forma significativa o universo de empresas elegíveis. Assim, em consonância com os resultados apresentados por @palazzo2018carteiras, opta-se por não utilizar o filtro 5 neste trabalho, entendendo que sua exclusão permite uma adaptação mais realista do modelo de Graham às condições do mercado brasileiro e ao período analisado, sem prejuízo à consistência fundamentalista da estratégia adotada.
+
+
+### P/L < 15
+
+@graham2003intelligent atribuía relevância central à relação entre lucro e preço (earnings yield) como medida de atratividade de uma ação, defendendo que esse indicador deveria ser comparado ao rendimento nominal oferecido por títulos de renda fixa considerados livres de risco. Sob essa perspectiva, o investimento em ações só se justificaria quando o retorno implícito do lucro fosse suficientemente superior à alternativa de renda fixa disponível no mercado. Ao transpor esse raciocínio para o contexto brasileiro, @palazzo2018carteiras utilizou a taxa Selic como proxy para o ativo livre de risco, evidenciando que, no final de 2004, o rendimento oferecido pelos títulos públicos superava amplamente o earnings yield médio do mercado acionário. Nesse cenário, um critério excessivamente restritivo de preço/lucro, como o filtro P/L menor ou igual a 7, mostrou-se inadequado ao mercado brasileiro: quando aplicado isoladamente, resultou em carteiras com desempenho inferior ao índice de mercado e maior exposição ao risco, tanto em termos de volatilidade quanto de risco sistêmico. Além disso, os resultados empíricos indicam que empresas com P/L muito baixo frequentemente refletiam expectativas negativas quanto aos lucros futuros, configurando armadilhas de valor (value traps). Observou-se ainda que, quando combinado com outros filtros, o critério $P/L \leq 7$ tornava-se redundante diante do filtro baseado na relação conjunta P/L × P/VPA, não alterando a composição nem o desempenho das carteiras. Diante dessas evidências, e considerando o princípio original de @graham2003intelligent de que o P/L não deveria exceder 15 como limite geral de prudência, este trabalho opta por adotar esse patamar mais flexível. Tal escolha preserva o fundamento conceitual do value investing, evita restrições excessivas ao universo de ativos e mostra-se mais compatível com as condições estruturais e macroeconômicas do mercado brasileiro no período analisado.
+
+### P/VPA < 1,5
+
+Com o objetivo de estabelecer um patamar adequado para o uso do índice preço/valor patrimonial por ação (P/VPA) como critério de seleção de ações, estudos anteriores analisaram a distribuição desse indicador entre as empresas com dados disponíveis na base da Economatica®, avaliando diferentes níveis de corte e seus impactos sobre a formação das carteiras. Evidências empíricas para o mercado brasileiro indicam que a adoção de limites excessivamente restritivos para o P/VPA reduz de forma significativa o universo de ativos elegíveis, comprometendo a viabilidade empírica e a robustez estatística das carteiras formadas @palazzo2018carteiras. Diante desse contexto, este trabalho opta por utilizar o critério de P/VPA menor ou igual a 1,5, conforme originalmente sugerido por @graham1934security em Security Analysis e reafirmado em The Intelligent Investor @graham2003intelligent, por se tratar de um ponto de corte que preserva o princípio fundamental da margem de segurança, ao permitir a aquisição de ativos a preços inferiores ao seu valor contábil, sem impor restrições excessivas à amostra. Essa escolha também se alinha à literatura empírica que documenta a relevância do book-to-market como fator explicativo de retornos no longo prazo, conforme evidenciado por The Cross-Section of Expected Stock Returns, @fama1992cross reforçando a adequação do critério no contexto do mercado acionário brasileiro.
+
+
+### Valor Intrínseco e Margem de Segurança
+
+
+O Valor Intrínseco (VI) das empresas foi estimado com base na fórmula clássica de avaliação fundamentalista proposta por @graham2003intelligent:
+
+$$
+VI = \sqrt{22,5 \times LPA \times VPA}
+$$
+onde LPA representa o Lucro por Ação e VPA o Valor Patrimonial por Ação. Originalmente, a constante 22,5 deriva da premissa de que uma ação não deveria ser precificada com um P/L superior a 15 nem com um P/VPA superior a 1,5, totalizando um multiplicador combinado de 22,5 (15 × 1,5). @graham2003intelligent fundamentaram esses múltiplos comparando o earnings yield implícito das ações com o rendimento nominal de títulos públicos de alta qualidade (AAA), então considerados livres de risco.
+
+
+Embora o mercado brasileiro seja caracterizado por patamares de taxas de juros (Selic) historicamente superiores aos observados no contexto americano original — com média de 13,84% ao ano entre 1999 e 2025, oscilando de picos de 45,0% (1999) a mínimas de 2,0% (2020) — optou-se pela manutenção da constante original de 22,5. Essa escolha metodológica visa preservar a integridade da filosofia de investimento de Graham, sem introduzir ajustes discricionários.  
+
+Após a determinação do VI, a seleção final de ativos foi restringida àqueles que apresentavam uma Margem de Segurança (Margin of Safety — MoS) mínima de 33%, garantindo uma proteção adicional contra erros de avaliação e volatilidade de mercado:
+
+$$
+MOS = \frac{VI - Preço}{VI} \ge 0,33
+$$
+
 
 
 
 
 # Resultados e Discussão {#sec-resultados}
 
-Escreva aqui a seção de resultados e discussão.
+## Desempenho das Carteiras e Proxy de Mercado
 
+Os retornos mensais das carteiras foram calculados sob uma estratégia buy-and-hold com ponderação igualitária (equally weighted), utilizando ativos selecionados pelos critérios de Valor Intrínseco e Margem de Segurança. A série de dados compreende o período de abril de 2015 a novembro de 2025, totalizando 128 observações mensais. Os preços foram integralmente ajustados por proventos e eventos societários.Como proxy de mercado, utilizou-se o índice fornecido pelo NEFIN, garantindo o emparelhamento rigoroso com os fatores de risco (SMB, HML, WML, IML) necessários para as estimações multifatoriais.
+
+## Medidas de Desempenho Ajustadas ao Risco
+
+O desempenho ajustado ao risco foi avaliado pelo Índice de Sharpe Modificado, métrica robusta para mercados emergentes por considerar o risco de cauda (Value at Risk).Carteira de Recomposição Anual ($C_D$): Apresentou o desempenho mais expressivo, com um Índice de Sharpe Modificado de 1,34.Carteira de Longo Prazo ($C_A$): Registrou um índice de 0,60, enquanto a proxy de mercado ($M_A$) obteve apenas 0,12 no mesmo período.Análise por Ciclos: Observou-se uma melhora significativa na relação risco-retorno no período mais recente ($C_C$, abr/2020-nov/2025), com o Sharpe atingindo 1,15 contra 0,39 do mercado ($M_C$).
+
+## Retornos Acumulados e Anualizados
+
+Os resultados evidenciam um prêmio de desempenho robusto da estratégia fundamentalista sobre o mercado brasileiro:Retorno Acumulado: A carteira com recomposição anual ($C_D$) atingiu 394,45%, superando amplamente os 71,14% da carteira de mercado ($M_A$) no horizonte de dez anos.Retorno Anualizado: Em termos reais, a estratégia $C_D$ gerou um retorno geométrico de 16,16% ao ano, enquanto a estratégia passiva de longo prazo ($C_A$) rendeu 11,34% ao ano.Esta performance superior, mesmo em janelas de menor retorno de mercado como o período $C_B$ (abr/2015-mar/2020), onde o mercado rendeu apenas 16,87% acumulados contra 54,10% da carteira, reforça a resiliência da Margem de Segurança aplicada.
+
+## Modelos de Apreçamento de Ativos
+
+### CAPM
+
+A análise comparativa entre as diferentes configurações de carteira revela que a estratégia de Value Investing superou o mercado de forma consistente, independentemente do horizonte temporal ou do método de gestão adotado. A estratégia dinâmica ($C_D$) demonstrou superioridade sobre a passiva ($C_A$) em todas as métricas: enquanto a carteira mantida por 10 anos sem alterações ($C_A$) rendeu 214,45%, a recomposição anual ($C_D$) atingiu 394,45%. Esse diferencial evidencia a importância do rebalanceamento periódico para a captura de novas oportunidades que surgem com margem de segurança.
+
+Os resultados do modelo CAPM para a carteira de recomposição anual ($C_D$) indicam uma relação estatisticamente significativa com o mercado. O coeficiente Beta de 0,881 ([0,801, 0,960]) sugere um perfil de risco sistemático defensivo, com sensibilidade inferior à unidade.O ponto central da análise é a persistência do Alfa em todas as amostras:Carteira $C_D$ (Anual): Registrou um Alfa de 0,009, com intervalo de confiança [0,003, 0,014] que não inclui o zero, confirmando o retorno anormal.Carteira $C_A$ (Long-term): Mesmo na estratégia passiva de 128 meses, o Alfa manteve-se em 0,006.
+
+Recortes Cíclicos ($C_B$ e $C_C$): Em ambos os períodos, o Alfa permaneceu estável em 0,006, demonstrando que a capacidade de explorar ineficiências de preços independe do ciclo de mercado (alta ou baixa).O coeficiente de determinação ajustado ($R^2_{aj}$) de 0,743 para a carteira $C_D$ demonstra que a maior parte da variação é explicada pelo mercado, mas o Alfa positivo indica que o modelo de fator único é insuficiente para capturar integralmente o valor gerado pela seleção fundamentalista.
+
+Quanto aos testes de diagnóstico para o período integral ($C_D$), o modelo apresenta elevada robustez:Especificação: O teste RESET ($p = 0,921$) não indica falhas na forma funcional.Homocedasticidade: Diferente dos modelos de janelas curtas, a estimação de longo prazo não rejeitou a hipótese de variância constante no teste de White ($p = 0,286$).Resíduos: Observou-se autocorrelação limítrofe no teste de Breusch-Godfrey ($p = 0,048$) e desvio de normalidade no Shapiro-Wilk ($p = 0,046$), comportamentos comuns em séries financeiras de longo prazo que justificam a validação posterior via modelos multifatoriais.
+
+### Modelo Fama–French de Três Fatores
+
+A inclusão dos fatores tamanho (Small Minus Big – SMB) e valor (High Minus Low – HML) promove um incremento no poder explicativo em todas as carteiras analisadas, com o $R^2$ ajustado elevando-se para o patamar de 0,78 a 0,84. O coeficiente associado ao prêmio de mercado (Beta) apresenta uma redução generalizada em comparação ao CAPM, situando-se entre 0,74 e 0,91, o que confirma o perfil defensivo da seleção fundamentalista mesmo sob controles adicionais.
+
+Os resultados indicam uma exposição sistemática e positiva ao fator tamanho (SMB) em quase todas as amostras, com destaque para a carteira $C_B$ (2015-2020), que apresentou um coeficiente de 0,626. Para a carteira de recomposição anual ($C_D$), o SMB foi de 0,253 com intervalo de confiança de [0,066, 0,440], sugerindo que a estratégia de Graham no Brasil tende a selecionar empresas de menor capitalização que satisfazem os critérios de solvência.
+
+Por outro lado, o fator valor (HML) não apresentou significância estatística em nenhuma das carteiras analisadas, com coeficientes variando entre -0,040 e 0,185 e intervalos de confiança que cruzam a origem. Este achado é particularmente relevante, pois indica que o "valor" capturado pela métrica book-to-market acadêmica (HML) difere da "subavaliação" identificada pelo Valor Intrínseco de Graham, tornando os retornos da estratégia independentes desse fator de risco clássico.
+
+A evidência de retorno anormal (Alfa) permanece inalterada e robusta em todas as configurações:Estratégia Dinâmica ($C_D$): Registrou um Alfa de 0,008 (0,8% ao mês), com intervalo de confiança de [0,003, 0,014].Estratégia Passiva ($C_A$): Manteve um Alfa de 0,005 (0,5% ao mês) no período integral de 128 meses.Janelas Cíclicas ($C_B$ e $C_C$): Apresentaram Alfas de 0,008 e 0,004, respectivamente, confirmando a capacidade da estratégia de gerar valor excedente em diferentes estados da economia.
+
+O modelo de três fatores demonstrou uma qualidade de ajuste superior, corrigindo problemas observados no CAPM. Para a carteira principal ($C_D$), o teste RESET ($p = 0,328$) confirmou a correta especificação e o teste de White ($p = 0,341$) validou a homocedasticidade dos resíduos. Notadamente, a inclusão dos fatores de Fama-French eliminou a autocorrelação residual (Breusch-Godfrey, $p = 0,462$) e normalizou a distribuição dos resíduos (Shapiro-Wilk, $p = 0,279$), conferindo alta confiabilidade estatística às estimativas de Alfa.
+
+### Modelo de Quatro Fatores de Carhart
+
+A incorporação do fator momento (Winners Minus Losers – WML) ao modelo de Fama-French resulta em um ajuste marginal no poder explicativo global, com o $R^2$ ajustado mantendo-se estável em 0,781 para a carteira de recomposição anual ($C_D$). Este comportamento é observado de forma simétrica em todas as carteiras ($C_A, C_B$ e $C_C$), sugerindo que a adição da persistência de retornos passados não altera significativamente a dinâmica de risco da estratégia fundamentalista.
+
+Os resultados indicam que a estratégia de Graham é neutra em relação ao fator momento. Na carteira com recomposição anual ($C_D$), o coeficiente WML situou-se em -0,014, com um intervalo de confiança de [-0,135, 0,107]. A ausência de significância estatística, evidenciada pelo fato de o intervalo conter o zero, sugere que os retornos da estratégia não dependem da persistência de tendências passadas de curto prazo. Esse achado reforça o caráter fundamentalista da seleção, que se baseia no valor intrínseco e não no comportamento recente dos preços do mercado.
+
+Os coeficientes de mercado (Beta) e tamanho (SMB) permanecem consistentes e estatisticamente significativos. Para a carteira $C_D$, no modelo de 4 fatores, o Beta situou-se em 0,742 com intervalo de confiança de [0,637, 0,848], enquanto o SMB apresentou coeficiente de 0,252 ([0,061, 0,443]), reafirmando a exposição a empresas de menor capitalização. O fator valor (HML) continuou sem apresentar significância estatística, com coeficiente de 0,067 e intervalo de [-0,097, 0,232].
+
+O intercepto (Alfa) estimado permanece resiliente e estatisticamente superior a zero em todas as amostras analisadas:Carteira $C_D$ (Anual): O Alfa manteve-se em 0,009 (0,9% ao mês), com intervalo de confiança de [0,003, 0,014], confirmando a persistência de retornos anormais mesmo sob controle de quatro fatores.Nas carteiras $C_A$, $C_B$ e $C_C$, o Alfa oscilou entre 0,004 e 0,007.
+
+A adequação estatística do modelo de quatro fatores para a carteira principal ($C_D$) seguiu o padrão de robustez observado nas especificações anteriores:Especificação e Variância: Os testes RESET ($p = 0,353$) e White ($p = 0,322$) confirmaram a correta forma funcional e a homocedasticidade dos resíduos.Resíduos: O teste de Breusch-Godfrey ($p = 0,457$) não indicou autocorrelação serial. O teste de Shapiro-Wilk ($p = 0,311$) não rejeitou a normalidade dos resíduos, garantindo a confiabilidade das inferências estatísticas nesta amostra.
+
+### Modelo de Cinco Fatores Fama-French incorporando dados NEFIN
+
+A inclusão do fator investimento/iliquidez (IML) ao modelo resulta no maior poder explicativo da pesquisa, elevando o $R^2$ ajustado para 0,794 na carteira de recomposição anual ($C_D$). Esse padrão de incremento na aderência estatística é observado de forma transversal, com as carteiras $C_A$, $C_B$ e $C_C$ atingindo coeficientes de determinação entre 0,82 e 0,85.
+
+O coeficiente associado ao fator IML revelou-se estatisticamente significativo para a estratégia dinâmica ($C_D$), situando-se em 0,300 com intervalo de confiança de [0,093, 0,507]. Este resultado indica que a estratégia de Graham no Brasil captura um prêmio de risco associado a ativos de menor liquidez. Nas carteiras $C_A$ e $C_C$, o impacto do IML foi ainda mais acentuado, com coeficientes de 0,410 e 0,352, respectivamente.
+
+Quanto aos demais fatores, o Beta de mercado permanece defensivo e significativo. O fator tamanho (SMB), embora positivo (0,088), perde significância estatística nesta especificação final para a $C_D$, sugerindo que o efeito de baixa capitalização é, em parte, absorvido pela variável de iliquidez. Os fatores valor (HML) e momento (WML) permanecem estatisticamente nulos em todas as amostras.
+
+O intercepto (Alfa) não apenas permanece positivo e significativo, como apresenta sua maior magnitude na carteira $C_D$, atingindo 0,010. O intervalo de confiança de [0,004, 0,015] exclui o zero com margem de segurança, evidenciando que a estratégia gera retornos excedentes que não são capturados por nenhuma das cinco dimensões de risco sistemático consolidadas na literatura brasileira
+
+Essa persistência é confirmada nas demais janelas:Carteira $C_A$ (Longo Prazo): Alfa de 0,006 ([0,000, 0,011]).Carteiras Cíclicas ($C_B$ e $C_C$): Alfas de 0,007 e 0,006, respectivamente.
+
+O modelo de cinco fatores apresenta a melhor adequação estatística da pesquisa para a carteira integral ($C_D$):Especificação e Variância: Os testes RESET ($p = 0,322$) e White ($p = 0,353$) confirmam a robustez da forma funcional e a homocedasticidade dos resíduos.Independência e Normalidade: O teste de Breusch-Godfrey ($p = 0,250$) descarta a autocorrelação serial, enquanto o teste de Shapiro-Wilk ($p = 0,362$) apresenta o maior p-valor observado, reforçando a aderência à normalidade e a confiabilidade das inferências.
 
 
 
 # Conclusão {#sec-conclusao}
 
-Escreva aqui as conclusões da sua dissertação.
+De forma geral, os resultados indicam que o desempenho superior das carteiras analisadas não é meramente um reflexo da exposição sistemática aos fatores de risco consagrados na literatura, mas incorpora uma dimensão adicional de retorno persistente. Embora a exposição aos fatores tamanho (SMB) e iliquidez (IML) auxilie na explicação da dinâmica dos retornos — com coeficientes significativos de 0,252 e 0,300, respectivamente, na especificação de 4 e 5 fatores da carteira $C_D$ — a persistência de um Alfa positivo e estatisticamente significativo em todos os modelos sugere que a estratégia captura retornos anormais que transcendem os riscos sistemáticos tradicionais.
+
+Diferente da hipótese de que o desempenho superior seria neutralizado pelo controle rigoroso de fatores de risco, o Alfa observado em todas as janelas amostrais indica que a aplicação sistemática dos filtros de Valor Intrínseco e Margem de Segurança possibilita a exploração de ineficiências de precificação.
+
+O incremento do poder explicativo à medida que novos fatores foram adicionados — com o $R^2$ ajustado evoluindo de 0,743 para 0,794 na carteira $C_D$ — demonstra que os modelos multifatoriais do NEFIN descrevem com maior precisão a dinâmica da carteira, mas não exaurem sua capacidade de gerar valor excedente. A superioridade da carteira com recomposição anual ($C_D$), que atingiu um retorno acumulado de 394,45% e um Índice de Sharpe de 1,34, frente aos 71,14% e 0,12 do mercado ($M_A$), valida a eficácia do rebalanceamento sob a ótica de Graham.
+
+Em última análise, as evidências sustentam a tese de que a estratégia fundamentada em critérios de Graham não apenas mantém robustez frente aos riscos, mas opera como uma ferramenta eficaz para a obtenção de retornos que desafiam a hipótese de eficiência de mercado em sua forma semiforte no contexto brasileiro. Os resultados sugerem que o Value Investing permanece um paradigma relevante, onde a Margem de Segurança atua como o mecanismo central de geração de valor e proteção de capital em mercados de elevada volatilidade.
+
+Não obstante a eficácia observada, a manutenção da constante clássica de 22,5 no cálculo do Valor Intrínseco representa um campo fértil para investigações futuras. Sugere-se que novos estudos busquem calibrar este multiplicador às especificidades brasileiras, desenvolvendo modelos que ajustem a constante de forma dinâmica em função da inflação acumulada ou do custo de oportunidade medido pela Taxa Selic. Uma adaptação estocástica da fórmula de Graham, que incorpore o prêmio de risco país na taxa de desconto implícita dos múltiplos P/L e P/VPA, poderia refinar ainda mais a precisão da Margem de Segurança, potencializando a identificação de valor em cenários de juros reais voláteis.
+
+
 
 
 
