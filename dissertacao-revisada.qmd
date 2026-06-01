@@ -1,0 +1,1942 @@
+---
+lang: pt-BR
+format:
+  pdf:
+    pdf-engine: xelatex
+    include-in-header:
+      - file: pre_textuais.tex
+      - text: |
+          \usepackage{indentfirst}
+          \usepackage{microtype}
+          % ==========================
+          % DADOS EDITAVEIS DA DISSERTACAO
+          % Edite apenas os campos usuais.
+          % ==========================
+          \newcommand{\InstituicaoDissertacao}{Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais}
+          \newcommand{\CampusDissertacao}{Campus Formiga}
+          \newcommand{\ProgramaDissertacao}{Mestrado Profissional em Administração}
+          \newcommand{\NomeAutorDissertacao}{Rodrigo Emiliano dos Santos}
+          % Se a dissertacao tiver subtitulo, preencha o campo abaixo.
+          % Se nao tiver, deixe o campo vazio.
+          \newcommand{\TituloDissertacao}{Value Investing no Mercado Brasileiro}
+          \newcommand{\SubtituloDissertacao}{Aplicação da Fórmula de Valor Intrínseco de Benjamin Graham na Seleção de Carteiras no Mercado Brasileiro}
+          \newcommand{\CidadeDissertacao}{Formiga}
+          \newcommand{\EstadoDissertacao}{MG}
+          \newcommand{\AnoDissertacao}{2026}
+          % Se houver coorientador(a), preencha os campos abaixo.
+          % Se nao houver, deixe ambos vazios.
+          \newcommand{\OrientadorDissertacao}{Prof. Dr. Washington Santos da Silva}
+          \newcommand{\CoorientadorDissertacao}{Prof. Dr. Lélis Pedro de Andrade}
+          \newcommand{\CoorientadorInstituicaoDissertacao}{IFMG}
+          % Campo institucional fixo do curso.
+          \newcommand{\LinhaPesquisaDissertacao}{Finanças Corporativas e Investimentos}
+          \newcommand{\AreaConcentracaoDissertacao}{Finanças}
+          \newcommand{\TituloObtidoDissertacao}{Mestre em Administração}
+          \newcommand{\TextoApresentacaoDissertacao}{Dissertação apresentada ao Programa de Pós-Graduação em Administração do Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais (IFMG) -- Campus Formiga, como requisito parcial para obtenção do título de \TituloObtidoDissertacao.}
+          \newcommand{\DataAprovacaoDissertacao}{00 de mês de 2026}
+          \newcommand{\PalavrasChaveDissertacao}{estratégia de valor; margem de segurança; carteiras de ações; apreçamento de ativos; mercado acionário brasileiro.}
+          \newcommand{\KeywordsDissertation}{value strategy; margin of safety; stock portfolios; asset pricing; Brazilian stock market.}
+          \newcommand{\MembroBancaUmNome}{Prof. Dr. Washington Santos da Silva}
+          \newcommand{\MembroBancaUmFuncao}{Orientador}
+          \newcommand{\MembroBancaUmInstituicao}{IFMG}
+          \newcommand{\MembroBancaDoisNome}{Prof. Dr. Nome do Examinador Interno}
+          \newcommand{\MembroBancaDoisFuncao}{Avaliador interno}
+          \newcommand{\MembroBancaDoisInstituicao}{IFMG}
+          \newcommand{\MembroBancaTresNome}{Prof. Dr. Nome do Examinador Externo}
+          \newcommand{\MembroBancaTresFuncao}{Avaliador externo}
+          \newcommand{\MembroBancaTresInstituicao}{UFMG}
+          \newcommand{\MembroBancaQuatroNome}{}
+          \newcommand{\MembroBancaQuatroFuncao}{}
+          \newcommand{\MembroBancaQuatroInstituicao}{}
+          \newcommand{\MembroBancaCincoNome}{}
+          \newcommand{\MembroBancaCincoFuncao}{}
+          \newcommand{\MembroBancaCincoInstituicao}{}
+    documentclass: report
+    papersize: a4
+    geometry:
+      - top = 3cm
+      - bottom = 2cm
+      - left = 3cm
+      - right = 2cm
+    fontsize: 12pt
+    linestretch: 1.25
+    indent: true
+    toc: false
+    toc-title: Sumário
+    number-sections: true
+    fig-dpi: 300
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    link-citations: true
+execute: 
+  echo: false
+  warning: false
+  message: false
+bibliography: referencias.bib
+nocite: |
+  @salgueiro2007comparacao, @pinheiro2009value, @almeida2011graham, 
+  @holloway2012graham, @palazzo2014filtros, @holloway2013value, 
+  @zeidler2014magic, @palazzo2018carteiras, @almeida2019value, 
+  @rodrigues2021estrategia, @conceicao2021graham, @batista2022estrategia, 
+  @rossijunior2022filtros
+csl: associacao-brasileira-de-normas-tecnicas-ipea.csl
+reference-section-title: Referências
+crossref:
+  fig-prefix: 'Fig.'
+  tbl-prefix: 'Tab.'
+editor: source
+---
+
+<!--
+Use este projeto apenas para redacao e reproducao final dos resultados.
+Carregue apenas dados limpos finais de `dados-limpos/` (.rds) e reutilize
+somente os codigos finais de modelos, tabelas e graficos.
+Limpeza, construcao da base, exploracao e testes permanecem no projeto analitico.
+-->
+
+```{r}
+#| label: setup
+
+# Carrega os pacotes usados para reproduzir as tabelas e figuras finais.
+library(here)
+library(readr)
+library(dplyr)
+library(tibble)
+library(tidyr)
+library(ggplot2)
+library(ggrepel)
+library(scales)
+library(xts)
+library(PerformanceAnalytics)
+library(lmtest)
+library(whitestrap)
+library(modelsummary)
+library(kableExtra)
+
+# Evita notação científica na exibição de números
+options(scipen = 999)
+
+# Carrega as funções auxiliares e define a pasta dos dados finais.
+source(here::here("R", "funcoes_resultados_finais.R"))
+diretorio_bases_resultados <- here::here("dados-limpos/resultados-finais")
+
+# Importa os quatro arquivos finais usados nas saídas da seção de resultados.
+dados_2015_2025 <- ler_base_carteira(
+  diretorio_bases = diretorio_bases_resultados,
+  nome_arquivo = "carteira_graham_2015_03_completude_estrita_ate_2025_11_ff_nefin.rds"
+)
+
+dados_2015_2020 <- ler_base_carteira(
+  diretorio_bases = diretorio_bases_resultados,
+  nome_arquivo = "carteira_graham_2015_03_completude_estrita_ate_2020_03_ff_nefin.rds"
+)
+
+dados_2020_2025 <- ler_base_carteira(
+  diretorio_bases = diretorio_bases_resultados,
+  nome_arquivo = "carteira_graham_2020_03_completude_estrita_ate_2025_11_ff_nefin.rds"
+)
+
+dados_recomposicao_anual <- ler_base_carteira(
+  diretorio_bases = diretorio_bases_resultados,
+  nome_arquivo = "carteira_graham_dinamica_anual_completude_estrita_2015_04_ate_2025_11_ff_nefin.rds"
+)
+
+# Reúne as quatro carteiras na ordem usada na apresentação final.
+lista_carteiras_resultados <- list(
+  list(
+    janela = "março/2015 - novembro/2025",
+    serie_carteira = "Carteira formada em março de 2015",
+    dados = dados_2015_2025
+  ),
+  list(
+    janela = "março/2015 - março/2020",
+    serie_carteira = "Carteira formada em março de 2015 (subperíodo)",
+    dados = dados_2015_2020
+  ),
+  list(
+    janela = "março/2020 - novembro/2025",
+    serie_carteira = "Carteira formada em março de 2020",
+    dados = dados_2020_2025
+  ),
+  list(
+    janela = "abril/2015 - novembro/2025",
+    serie_carteira = "Carteira com recomposição anual",
+    dados = dados_recomposicao_anual
+  )
+)
+
+# Define os textos recorrentes para facilitar ajustes futuros.
+fonte_artefatos <- "Fonte: Elaborada pelo autor."
+
+nota_tabela_descritiva_compacta <- paste(
+  "Nota: $C_A$, $C_B$ e $C_C$ denotam, respectivamente, as carteiras",
+  "observadas em abr/2015-nov/2025, abr/2015-mar/2020 e",
+  "abr/2020-nov/2025; $C_D$, a carteira com recomposição anual no período",
+  "abr/2015-nov/2025; e $M_A$, $M_B$ e $M_C$, as carteiras de mercado",
+  "(NEFIN) nas mesmas janelas. Os retornos são mensais e reais."
+)
+
+nota_tabela_desempenho_compacta <- paste(
+  "Nota: $C_A$, $C_B$ e $C_C$ denotam, respectivamente, as carteiras",
+  "observadas em abr/2015-nov/2025, abr/2015-mar/2020 e",
+  "abr/2020-nov/2025; $C_D$, a carteira com recomposição anual no período",
+  "abr/2015-nov/2025; e $M_A$, $M_B$ e $M_C$, as carteiras de mercado",
+  "(NEFIN) nas mesmas janelas. Retorno acum. e retorno anual. são reais.",
+  "Sharpe mod. = índice de Sharpe modificado."
+)
+
+nota_tabela_modelos_fundidos <- paste(
+  "Nota: reportam-se estimativas, intervalos de confiança de 95% entre colchetes e valores-p dos testes,",
+  "com erros-padrão robustos à heterocedasticidade. 3F (NEFIN), 4F (NEFIN) e",
+  "5F (NEFIN) denotam modelos de 3, 4 e 5 fatores estimados com fatores do NEFIN/USP. Fonte: Elaborada pelo autor."
+)
+```
+
+
+
+\pagenumbering{gobble}
+
+\capaDissertacao
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{empty}
+
+\folhaDeRostoDissertacao
+
+\inserirFichaCatalografica
+
+\folhaDeAprovacaoDissertacao
+
+<!--
+Dedicatória opcional.
+Para usar este elemento, remova os marcadores de comentário HTML que envolvem o bloco abaixo.
+-->
+
+<!--
+\begin{dedicatoriadissertacao}
+
+Dedique este trabalho a quem fez parte da sua trajetória acadêmica,
+profissional ou pessoal.
+
+\end{dedicatoriadissertacao}
+-->
+
+<!--
+Agradecimentos opcionais.
+Para usar este elemento, remova os marcadores de comentário HTML que envolvem o bloco abaixo.
+-->
+
+<!--
+\begin{agradecimentosdissertacao}
+
+Escreva aqui os agradecimentos. Se preferir, remova esta página na versão
+inicial e a recoloque apenas quando o texto estiver mais avançado.
+
+\end{agradecimentosdissertacao}
+-->
+
+\begin{resumodissertacao}
+
+Esta dissertação analisa o desempenho de quatro carteiras de ações 
+construídas no mercado acionário brasileiro entre abril de 2015 e novembro 
+de 2025 com base em critérios fundamentalistas inspirados em Benjamin Graham, 
+acrescidos da exigência de margem de segurança mínima de 33\% em relação 
+ao valor intrínseco estimado. Três carteiras correspondem a composições 
+fixas avaliadas em diferentes janelas temporais, e a quarta adota 
+recomposição anual. O estudo compara o desempenho dessas estratégias 
+com o da carteira de mercado do NEFIN por meio de estatísticas descritivas, 
+retorno acumulado, retorno anualizado, Índice de Sharpe Modificado e 
+regressões mensais de apreçamento de ativos, estimadas com o CAPM e com 
+modelos multifatoriais baseados nos fatores de mercado, tamanho, valor, 
+momento e iliquidez do NEFIN, com inferência robusta à heterocedasticidade. 
+Os resultados mostram que as quatro carteiras superaram suas respectivas 
+carteiras de mercado em retorno acumulado e desempenho ajustado ao risco, 
+com destaque para a carteira com recomposição anual, que apresentou o 
+melhor resultado agregado da amostra. Na análise econométrica, a evidência 
+mais forte de retorno anormal concentrou-se nessa estratégia, cujos alfas 
+permaneceram positivos e estatisticamente significativos em todas as 
+especificações estimadas, mesmo após o controle pelos fatores de risco. 
+Para as carteiras de composição fixa, embora o desempenho acumulado também 
+tenha sido superior ao mercado, a evidência de alfa estatisticamente 
+distinto de zero foi menos conclusiva. Em conjunto, os resultados sugerem 
+que a reaplicação periódica dos critérios de seleção adiciona valor e que 
+a estratégia analisada não é integralmente explicada pelos fatores 
+tradicionais de risco do mercado brasileiro.
+
+\end{resumodissertacao}
+
+
+
+\begin{abstractdissertacao}
+
+This dissertation investigates the performance of four stock portfolios
+constructed in the Brazilian equity market between April 2015 and
+November 2025 based on fundamental criteria inspired by Benjamin Graham,
+combined with a minimum margin of safety requirement of 33\% relative to
+estimated intrinsic value. Three portfolios follow fixed compositions
+evaluated over different time windows, while the fourth adopts an annual
+reconstitution strategy. Portfolio performance is compared with that of
+the NEFIN market portfolio using descriptive statistics, cumulative and
+annualized returns, the modified Sharpe ratio, and monthly asset pricing
+regressions estimated with the CAPM and multifactor models based on
+NEFIN market, size, value, momentum, and illiquidity factors, with
+heteroskedasticity-robust inference. The results show that all four
+portfolios outperformed their corresponding market benchmarks in terms
+of cumulative returns and risk-adjusted performance, with the annual
+reconstitution portfolio delivering the strongest overall result in the
+sample. In the econometric analysis, the clearest evidence of abnormal
+returns is concentrated in this strategy, whose alphas remained positive
+and statistically significant across all estimated specifications, even
+after controlling for risk factors. For the fixed-composition
+portfolios, although cumulative performance also exceeded that of the
+market, the evidence of alpha statistically different from zero was less
+conclusive. Taken together, the findings suggest that the periodic
+reapplication of the selection criteria adds value and that the
+strategy examined cannot be fully explained by the traditional risk
+factors of the Brazilian equity market.
+
+\end{abstractdissertacao}
+
+<!--
+Listas opcionais.
+Descomente as linhas abaixo apenas se houver figuras ou tabelas no trabalho.
+Nao use lof/lot no YAML deste template.
+-->
+
+
+\inserirListaDeFigurasDissertacao
+
+\inserirListaDeTabelasDissertacao
+
+
+\inserirSumarioDissertacao
+
+\clearpage
+\pagestyle{textualdissertacao}
+
+
+
+<!--
+Nas próximas linhas, você escreverá as seções da sua dissertação.
+-->
+
+
+
+# Introdução {#sec-introducao}
+
+O *Value Investing*, originado pelos estudos seminais de Benjamin Graham 
+na década de 1930, permanece como uma das abordagens mais resilientes e 
+documentadas na literatura financeira global. O princípio central desta 
+filosofia reside na aquisição de ativos negociados a preços substancialmente 
+inferiores ao seu valor intrínseco, estabelecendo o que 
+@graham2003intelligent denominam "Margem de Segurança" — um anteparo 
+contra incertezas de mercado e erros de estimativa. Investidores, como 
+Warren Buffett, expandiram essa tese ao associar o investimento em valor 
+à seleção de negócios com forte geração de caixa e governança sólida, 
+independentemente da volatilidade de curto prazo. Empiricamente, a 
+literatura internacional, capitaneada por @fama1992cross, oferece suporte 
+à tese de que carteiras fundamentadas em características de valor tendem 
+a superar o mercado no longo prazo.
+
+A avaliação de tais estratégias evoluiu significativamente desde a 
+introdução do Alfa de @jensen1968performance. Inicialmente fundamentada no Capital 
+Asset Pricing Model (CAPM) de @sharpe1964assetprices, a mensuração de retornos 
+excedentes passou a ser questionada conforme novas evidências demonstraram 
+as limitações do modelo em explicar variações de retorno através apenas do 
+risco sistemático (Beta). Em resposta, surgiram os modelos multifatoriais 
+@famafrench2015fivefactor, @carhart1997persistence que oferecem maior capacidade 
+explicativa ao considerar fatores como tamanho, valor, momento e iliquidez. 
+No contexto brasileiro, o Núcleo de Estudos em Finanças da USP (NEFIN) 
+consolidou essa abordagem ao adaptar tais fatores às especificidades do 
+mercado local, fornecendo uma base rigorosa para o apreçamento de ativos 
+no país.
+
+Apesar da consolidação dessa agenda de pesquisa, a literatura nacional sobre Value Investing concentrou-se predominantemente na aplicação dos filtros quantitativos de Graham — múltiplos de mercado, indicadores de solvência e consistência de resultados —, empregados, em sua maioria, como proxies ou aproximações do valor das empresas @palazzo2018carteiras; @rodrigues2021estrategia. Como evidencia a Tabela 2.1, são escassos os trabalhos que operacionalizam diretamente a fórmula de valor intrínseco proposta por Graham e que impõem uma exigência explícita e quantificada de margem de segurança como critério vinculante de seleção. Soma-se a isso o fato de que poucos estudos submetem os retornos resultantes a uma sequência completa de modelos multifatoriais — do CAPM ao modelo de cinco fatores do NEFIN — com inferência robusta à heterocedasticidade, de modo a distinguir se o desempenho observado decorre de retornos anormais (alfa) ou de prêmios por exposição a fatores de risco sistemáticos. Tampouco se isola o efeito da reaplicação periódica dos critérios de seleção sobre a geração desses retornos, lacuna endereçada por @rossijunior2022filtros. É nesse conjunto de lacunas que se insere o presente estudo.
+
+Sob esta ótica, a presente pesquisa tem como objetivo central analisar o 
+desempenho de carteiras de ações construídas com base na fórmula de valor 
+intrínseco de Graham, empiricamente adaptada ao mercado brasileiro, a fim 
+de investigar se sua performance decorre de retornos anormais (alfa) ou de 
+exposições a fatores de risco sistemáticos. Especificamente, busca-se: (i) 
+construir portfólios incorporando a exigência de uma Margem de Segurança 
+mínima; (ii) avaliar métricas de desempenho ajustadas ao risco, como o 
+Índice de Sharpe Modificado; (iii) estimar modelos multifatoriais de cinco 
+fatores (NEFIN) para identificar exposições a risco e a presença de retornos 
+anormais; e (iv) distinguir se os resultados observados derivam de 
+ineficiências de mercado ou de compensações por risco sistemático. A hipótese 
+central ($H_1$)  é que a aplicação sistemática de critérios fundamentalistas combinados ao cálculo direto do valor intrínseco e à exigência de margem de segurança gera desempenho ajustado ao risco superior ao da carteira de mercado, com alfa positivo e estatisticamente significativo mesmo após o controle pelos fatores de risco do NEFIN.
+
+
+Neste contexto o presente estudo estrutura-se em janelas temporais distintas 
+para garantir a robustez da análise: o horizonte de longo prazo entre abril 
+de 2015 e novembro de 2025 ($C_A$), e dois subperíodos que capturam
+diferentes ciclos de mercado — de abril de 2015 a março de 2020 ($C_B$) e
+de abril de 2020 a novembro de 2025 ($C_C$). Adicionalmente, analisa-se 
+uma estratégia de recomposição anual ($C_D$) no período integral para 
+verificar a consistência da metodologia frente à ciclicidade do mercado 
+nacional.
+
+Os resultados descritivos indicam uma superioridade expressiva da estratégia 
+em comparação à carteira de mercado (NEFIN). No período acumulado total 
+($C_A$), a carteira obteve um retorno real de 214,45% (11,34% ao ano), 
+superando substancialmente os 71,14% do mercado. A estratégia de recomposição 
+anual ($C_D$) apresentou resultados ainda mais contundentes, atingindo um 
+retorno acumulado de 394,45% (16,16% ao ano). A eficiência da gestão é 
+corroborada pelo Índice de Sharpe Modificado, que para a carteira de 
+recomposição anual atingiu 1,34, evidenciando uma relação retorno-risco 
+superior ao benchmark de mercado, que registrou apenas 0,12 no mesmo período.
+
+Para determinar a origem dessa performance, foram estimados modelos de 
+apreçamento de complexidade crescente, do CAPM ao modelo de 5 fatores do 
+NEFIN. As evidências revelam que a carteira gerou um alfa estatisticamente 
+significativo em todos os modelos testados. Para a estratégia de recomposição 
+anual, o alfa situou-se entre 0,8% e 1,0% ao mês, mantendo sua significância 
+mesmo na especificação mais completa de 5 fatores. Essa evidência deve ser 
+interpretada à luz de inferência estatística baseada em erros-padrão robustos 
+à heterocedasticidade, com correção HC3, o que reforça o rigor das conclusões 
+sobre os alfas estimados. Embora fatores como tamanho (SMB), com coeficiente
+de 0,253 no modelo de 3 fatores, e iliquidez (IML),
+com coeficiente de 0,300 no modelo de 5 fatores, contribuam para explicar
+a variância dos retornos — elevando o $R^2$ ajustado para 0,794 —, eles não
+anulam o retorno anormal gerado pela seleção fundamentalista. Isso sugere que 
+a margem de segurança de Graham capturou anomalias de preço que transcendem 
+os prêmios de risco sistemáticos tradicionais do mercado brasileiro.
+
+Além desta introdução, o presente trabalho está estruturado em quatro partes 
+adicionais. A @sec-revisao apresenta a fundamentação teórica e a revisão da 
+literatura sobre Value Investing e modelos de apreçamento. A @sec-metodologia 
+detalha os critérios de seleção de Graham adaptados ao mercado brasileiro e 
+os procedimentos estatísticos adotados. Na @sec-resultados, são discutidas 
+as evidências empíricas e os testes de diagnóstico dos modelos multifatoriais. 
+Por fim, a @sec-conclusao sintetiza as principais contribuições do estudo e
+sugere caminhos para pesquisas futuras.
+
+
+
+
+
+# Revisão da Literatura {#sec-revisao}
+
+## Benjamin Graham, Valor Intrínseco e Margem de Segurança
+
+Benjamin Graham é considerado o pai do Value Investing por estabelecer 
+princípios fundamentais para a avaliação de ações com base em seus 
+fundamentos econômicos e contábeis. Em sua obra "The Intelligent Investor", 
+@graham2003intelligent, argumentam que o mercado, movido por ciclos de otimismo 
+e pessimismo, frequentemente precifica ativos de forma desconectada de seu 
+valor econômico subjacente. Essa premissa dá origem a duas contribuições 
+essenciais: o conceito de valor intrínseco e a Margem de Segurança. Graham 
+ilustra essa dinâmica através da figura do 'Sr. Mercado', um sócio imaginário 
+cujas oscilações emocionais — entre o pessimismo extremo e o otimismo 
+eufórico — criam as janelas de oportunidade para o investidor defensivo 
+comprar ativos com desconto.
+
+O valor intrínseco pode ser definido como a estimativa do valor econômico 
+de uma empresa com base em sua capacidade futura de geração de caixa, 
+patrimônio, lucro e outros indicadores que refletem seu desempenho 
+operacional. Trata-se de uma medida subjetiva, mas fundamentada, que 
+permite ao investidor identificar discrepâncias entre o preço de mercado 
+e o verdadeiro valor da empresa [@damodaran2012investment].
+
+Complementarmente, a Margem de Segurança protege o investidor contra erros 
+de estimativa e eventos adversos. Segundo @graham2003intelligent, a compra de ações 
+apenas quando seu preço se encontra substancialmente abaixo do valor 
+intrínseco reduz a probabilidade de perdas permanentes de capital. Estudos 
+recentes reforçam que essa proteção é particularmente relevante em mercados 
+emergentes, onde níveis mais elevados de incerteza podem gerar maior 
+volatilidade dos preços @rossijunior2022filtros.
+
+Além do critério de preço, Graham propõe um conjunto de filtros quantitativos 
+que funcionam como uma "camada de solvência", garantindo que o investidor 
+selecione apenas empresas com robustez financeira. Esses filtros consideram 
+métricas como a relação Preço/Lucro (P/L), a relação Preço/Valor Patrimonial 
+(P/VP), o endividamento controlado e a consistência nos resultados passados. 
+Tais critérios inspiraram inúmeras adaptações na literatura de investimentos, 
+consolidando o uso de múltiplos fundamentalistas como ferramentas de triagem 
+na B3. É importante notar que esses múltiplos, embora clássicos, guardam 
+estreita relação com os fatores de risco sistemático contemporâneos, como 
+o fator Valor (HML), permitindo que a estratégia de Graham seja testada sob
+o rigor dos modelos multifatoriais modernos.
+
+Neste trabalho, utiliza-se uma adaptação desses filtros para o contexto 
+brasileiro, aliada à exigência de uma Margem de Segurança mínima de 33% em 
+relação ao valor intrínseco estimado. Esta métrica de 33% resgata a 
+recomendação clássica de Graham de adquirir ativos por até dois terços do 
+seu valor calculado, conferindo ao modelo a prudência necessária para absorver 
+o prêmio de risco país e eventuais revisões negativas nas projeções de lucros. 
+Tal abordagem permite diferenciar ativos que são apenas “aparentemente baratos” 
+de oportunidades genuínas de investimento em valor, onde o risco de 
+desvalorização é minimizado pela solidez dos fundamentos e pelo desconto 
+no preço de entrada.
+
+Em síntese, a filosofia de Graham fornece a base conceitual que sustenta 
+este estudo, orientando tanto o processo de seleção de ativos quanto a 
+interpretação dos resultados empíricos em termos de risco, retorno e 
+proteção contra assimetria de mercado.
+ 
+ 
+## Hipótese de Mercados Eficientes
+
+A Hipótese dos Mercados Eficientes (HME) postula que os preços dos ativos 
+financeiros refletem plenamente todas as informações disponíveis, de modo 
+que o preço observado em mercado constitui a melhor estimativa possível de 
+seu valor fundamental. Assim, eventuais desvios entre o preço de mercado e 
+o valor intrínseco tenderiam a ser rapidamente eliminados por meio de 
+operações de arbitragem, conduzindo à convergência dos preços @fama1970efficient. 
+Tradicionalmente, essa hipótese é segmentada em três níveis: fraca 
+(preços refletem dados históricos), semiforte (preços refletem todas as 
+informações públicas, incluindo balanços) e forte (preços refletem 
+inclusive informações privilegiadas). O Value Investing de Graham 
+fundamenta-se na premissa de que a eficiência semiforte é imperfeita, 
+permitindo que a análise criteriosa de demonstrações contábeis identifique 
+ativos precificados incorretamente.
+
+A HME fundamenta-se em um conjunto de pressupostos teóricos restritivos, 
+como a existência de concorrência perfeita, racionalidade plena dos agentes 
+e ausência de fricções de mercado. Contudo, prevalece o resultado central do 
+modelo de passeio aleatório (random walk), segundo o qual as variações nos 
+preços são imprevisíveis e independentes de variações passadas @cunningham1994randomwalks. 
+Críticos da HME argumentam, entretanto, que existem limites à arbitragem, como 
+custos de transação e restrições de liquidez, além de vieses cognitivos que 
+levam a reações exageradas (overreaction) ou insuficientes (underreaction) 
+a novas notícias, criando janelas de oportunidade para estratégias de valor.
+
+De acordo com a HME, ganhos extraordinários no mercado acionário não 
+decorreriam da exploração sistemática de informações públicas, mas apenas 
+de realocações aleatórias de portfólio. Nesse contexto, não haveria 
+justificativa econômica para o dispêndio de recursos na análise de informações 
+públicas, uma vez que estas já estariam incorporadas aos preços @fama1970efficient. 
+A suposição central de simetria informacional elimina, portanto, a 
+possibilidade de ganhos extraordinários persistentes.
+
+Nesta perspectiva, a existência de Alfas positivos e estatisticamente 
+significativos em modelos multifatoriais — como o retorno acumulado de 394,45% 
+observado na estratégia de recomposição anual deste estudo — representaria
+uma "anomalia" de mercado. Tal evidência sugere que o risco sistemático não 
+explica integralmente a formação de preços no contexto brasileiro, abrindo 
+espaço para a validade da análise fundamentalista como mecanismo de captura 
+de ineficiências persistentes.
+
+
+## Estudos Internacionais e Modelos Multifatoriais
+
+A partir da década de 1990, os estudos de @fama1992cross desafiaram a 
+hegemonia do CAPM ao demonstrarem que o risco sistemático (Beta) não era 
+capaz de explicar isoladamente a variação dos retornos transversais das ações. 
+Os autores introduziram o modelo de três fatores, incorporando o efeito 
+tamanho (SMB – Small Minus Big) e o efeito valor (HML – High Minus Low). 
+Sob a ótica acadêmica, o fator HML sugeria que o prêmio de valor seria uma 
+compensação pelo "risco de estresse financeiro" (distress risk) inerente 
+a empresas com baixos múltiplos de mercado.
+
+Posteriormente, @famafrench2015fivefactor expandiram o arcabouço para cinco fatores, 
+adicionando a lucratividade (RMW – Robust Minus Weak) e o nível de investimento 
+(CMA – Conservative Minus Aggressive). Essa evolução representou uma 
+aproximação teórica da academia aos preceitos de qualidade defendidos por 
+Graham, reforçando a premissa de que os fundamentos contábeis exercem papel 
+determinante na precificação de ativos e na captura de retornos excedentes 
+no longo prazo @hou2020replicating.
+
+Entretanto, subsiste uma distinção conceitual crítica entre a definição 
+acadêmica de “Valor” e a filosofia de Benjamin Graham. Enquanto o fator 
+HML baseia-se estritamente em um múltiplo relativo (geralmente book-to-market), 
+a abordagem de @graham2003intelligent preconiza uma avaliação multidimensional. 
+Para Graham, o valor não é definido apenas pelo preço baixo, mas pela 
+conjunção de múltiplos fundamentalistas atrativos com indicadores de 
+solvência, estabilidade de lucros e, primordialmente, o cálculo do valor 
+intrínseco com Margem de Segurança. Consequentemente, empresas 
+classificadas como "valor" por modelos estatísticos podem ser meras 
+"armadilhas de valor" (value traps) — ativos baratos devido à deterioração 
+estrutural de seus negócios — que seriam rejeitados pelo rigor dos 
+filtros de Graham @graycarlisle2013quantitative.
+
+Essa divergência é explorada por @asness2019qualityjunk, que demonstram 
+que diferentes métricas de valor geram exposições a riscos distintos. De 
+forma análoga, @penman2018pricing argumentam que medidas contábeis 
+isoladas são insuficientes para avaliar a sustentabilidade econômica, 
+sugerindo que o retorno excedente pode advir da captura de anomalias de 
+precificação não mapeadas pelos fatores de risco tradicionais.
+
+Neste trabalho, o uso combinado do CAPM e do modelo multifatorial baseado 
+nos fatores do NEFIN permite investigar se o desempenho superior das 
+estratégias de Graham decorre de uma exposição passiva a prêmios de risco 
+conhecidos ou se representa a captura de um Alfa persistente. Conforme 
+observado nos resultados deste estudo, a manutenção de alfas estatisticamente 
+significativos encontrado no modelo de 5 fatores para a carteira de 
+recomposição anual sugere que o Value Investing no Brasil atua como uma 
+anomalia de mercado que transcende as explicações de risco sistemático 
+da literatura multifatorial contemporânea.
+
+
+## Estudos brasileiros sobre Value Investing
+
+No Brasil, a produção acadêmica dedicada ao Value Investing tem evoluído de 
+forma consistente, acompanhando o interesse do mercado doméstico por 
+estratégias fundamentalistas. Inicialmente, os trabalhos focaram na 
+transposição direta dos filtros quantitativos de Benjamin Graham para a 
+realidade da B3. Progressivamente, a literatura nacional incorporou 
+adaptações metodológicas necessárias ao contexto emergente, como ajustes 
+em múltiplos de preço e a introdução de modelos de precificação multifatoriais 
+para validar retornos anormais.
+
+As iniciativas pioneiras de @salgueiro2007comparacao e @pinheiro2009value 
+demonstraram a eficácia dos filtros de Graham no mercado brasileiro. Ambos 
+os autores observaram desempenhos acumulados expressivos (646% e 566%, 
+respectivamente), superando amplamente o Ibovespa no início da década de 
+2000. Esses estudos consolidaram a percepção de que filtros de solvência e 
+rentabilidade passados poderiam gerar retornos excedentes mesmo em ambientes 
+de alta volatilidade.
+
+Aprofundando essa análise, @palazzo2018carteiras realizaram uma análise 
+empírica robusta (2005–2015), adaptando os sete filtros clássicos de Graham 
+para evitar a simples transposição dos parâmetros americanos. Os autores 
+identificaram que critérios de liquidez corrente e consistência nos lucros 
+foram os mais determinantes para a performance, resultando em carteiras com 
+Alfas de Jensen positivos e Betas inferiores a 1,00. Em contrapartida, os 
+filtros referentes ao porte mínimo da empresa e ao múltiplo P/L isolado 
+mostraram-se irrelevantes, uma vez que sua exclusão não alterou a composição 
+ou o desempenho das carteiras. Curiosamente, os filtros relacionados ao 
+pagamento contínuo de dividendos, ao crescimento decenal dos lucros e ao 
+produto P/L x P/VPA, que apresentaram bom desempenho quando testados 
+isoladamente, manifestaram um efeito negativo na performance quando utilizados 
+de forma conjunta. Na sequência dessa linha de pesquisa, 
+@rodrigues2021estrategia avançaram ao propor a hierarquização desses filtros, 
+priorizando aqueles com maior poder preditivo e utilizando benchmarks mais 
+rigorosos, como o CDI e o IBrX.
+
+A literatura nacional também explorou variações modernas do investimento em 
+valor, notadamente a Magic Formula de Joel Greenblatt. @zeidler2014magic 
+introduziu a estratégia no Brasil, demonstrando que a combinação de ROIC e 
+Earnings Yield gerava carteiras com retornos anormais e menor risco sistemático. 
+Estudos subsequentes de @milane2016value e @conceicao2021graham validaram a 
+robustez dessa abordagem em diferentes horizontes e tamanhos de carteira, 
+reforçando a ideia de que a integração entre valor relativo e qualidade 
+operacional (rentabilidade) é um mecanismo eficiente de seleção de ativos 
+na B3.
+
+Recentemente, a pesquisa brasileira passou a focar na dinâmica das carteiras 
+e em modelos de apreçamento mais complexos. @rossijunior2022filtros introduziu 
+o conceito de rebalanceamento periódico semestral, demonstrando que a 
+atualização sistemática das carteiras supera o modelo Buy and Hold ao 
+forçar a convergência contínua entre preço e fundamentos.
+
+No âmbito da validação estatística, @domingues2022value e @barros2024value 
+elevaram o rigor das análises ao empregar modelos multifatoriais para 
+comparar as estratégias de Graham, Greenblatt e Piotroski. 
+@domingues2022value destacaram a superioridade da estratégia de Graham 
+(36,14% ao ano), enquanto @barros2024value propuseram o uso de rankings 
+setoriais para lidar com a heterogeneidade da B3. Por fim, @viana2024dividend 
+expandiram a discussão para a segurança dos proventos com a metodologia Big 
+Safe Dividends (BSD), provando que filtros de persistência de dividendos 
+são fontes consistentes de Alfa.
+
+O panorama apresentado revela uma trajetória de amadurecimento da literatura nacional, que progressivamente incorporou os fundamentos contábeis e financeiros à avaliação de ações de valor no Brasil. Dois aspectos, contudo, permanecem pouco explorados. O primeiro diz respeito à forma de operacionalizar o conceito de valor: como sintetizado na Tabela 2.1, a maioria dos estudos brasileiros emprega os filtros quantitativos de Graham como proxies ou aproximações do valor das empresas, sem estimar diretamente o valor intrínseco por meio da fórmula proposta por Graham nem impor uma exigência explícita e quantificada de margem de segurança como critério vinculante de seleção. O segundo refere-se à interpretação dos retornos: embora trabalhos recentes tenham passado a empregar modelos multifatoriais @domingues2022value;@barros2024value, ainda são escassas as análises que submetem a estratégia a uma sequência completa de especificações — do CAPM ao modelo de cinco fatores do NEFIN — com inferência robusta à heterocedasticidade, capaz de distinguir se o desempenho superior decorre de retornos anormais (alfa) ou de prêmios por exposição a fatores de risco sistemáticos.
+Soma-se a essas lacunas a limitada compreensão do papel da recomposição periódica das carteiras. Embora @rossijunior2022filtros tenha evidenciado que o rebalanceamento sistemático supera a estratégia buy-and-hold, o efeito específico da reaplicação periódica dos critérios de seleção sobre a geração de alfa, no âmbito de uma estratégia fundamentada no valor intrínseco e na margem de segurança, ainda carece de evidência empírica.
+Inserindo-se nessa evolução e buscando preencher tais lacunas, o presente estudo integra, em um arcabouço único, os critérios clássicos de Graham, a aplicação explícita da Margem de Segurança e a análise de fatores de risco amplamente reconhecidos pela literatura de apreçamento de ativos.
+
+Para tanto, a investigação não se limita ao modelo tradicional, mas emprega 
+uma sequência de complexidade crescente que inclui o Capital Asset 
+Pricing Model (CAPM), o modelo de três fatores de Fama-French (mercado, 
+tamanho e valor), o modelo de quatro fatores de Carhart (incluindo momentum) 
+e, primordialmente, o modelo de cinco fatores baseado no NEFIN, que 
+contempla as variáveis de mercado, tamanho (SMB), valor (HML), momento 
+(WML) e investimento/iliquidez (IML).
+
+
+
+::: {.landscape}
+
+```{r}
+#| label: tbl-1
+#| tbl-cap: "Estudos sobre Value Investing no Brasil e a Utilização do Conceito de Valor Intrínseco."
+
+# carrega pacotes necessários
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+
+
+tab01 <- tribble(
+  ~`Autor(es)`, ~`Período`, ~`Objetivo`, ~`Resultados Principais`, ~`Valor Intrínseco`,
+  "Salgueiro (2007)", "2000–2006", "Aplicação dos filtros de Graham", "Retorno de 646% vs 227% do Ibovespa", "Filtros tradicionais como proxy do valor",
+  "Pinheiro & Passos (2009)", "2000–2007", "Filtros aderentes à obra de Graham", "Retorno de 566% vs 219% do Ibovespa", "Estrutura fiel à proposta original; sem cálculo direto",
+  "Almeida et al. (2011)", "1997–2011", "Filtros via quartis", "Metade das carteiras superou o Ibovespa", "Múltiplos compatíveis; sem cálculo direto",
+  "Holloway (2012)", "2008–2011", "Permanência em fundos", "ROA, lucros estáveis e margem bruta relevantes", "Aplicação indireta; fundamentos ligados ao valor",
+  "Palazzo et al. (2014)", "2003–2012", "Teste dos filtros", "Porte, liquidez e lucros consistentes foram mais eficazes", "Filtros como aproximação; sem métrica formal",
+  "Holloway (2013)", "2008–2011", "Seleção por fundamentos", "ROA, lucros estáveis e margem bruta decisivos", "Alinhado à lógica do valuation",
+  "Zeidler (2014)", "2002–2014", "Magic Formula", "Todas as carteiras superaram o Ibovespa", "Valor implícito: ROIC + earnings yield",
+  "Galdi & Lima (2016)", "2001–2011", "PEAD + filtros", "Surpresa de lucros melhora seleção", "Proxy de subavaliação; aplicação indireta",
+  "Palazzo et al. (2018)", "2005–2015", "Adaptação dos filtros", "Lucros consistentes e liquidez se destacaram", "Sem cálculo direto; reforça fundamentos",
+  "Almeida & Sales (2019)", "2009–2018", "Indicadores no IBrX-100", "P/L, P/VPA e VarLL entre os mais relevantes", "Proxies estatísticos; sem estimação formal",
+  "Rodrigues et al. (2021)", "2010–2019", "Hierarquização de filtros", "Melhor seleção com ranking; dividendos menos relevantes", "Valuation implícito; sem fórmula unificada",
+  "Conceição (2021)", "2006–2020", "Magic Formula e carteira", "Todas as carteiras superaram o benchmark", "Aproximação objetiva de valor",
+  "Batista (2022)", "2010–2021", "Graham vs. Magic", "Magic teve retornos anormais; ciclo relevante", "Comparação entre métricas de valor",
+  "Rossi Jr. (2022)", "2015–2020", "Rebalanceamento + setor", "Melhor desempenho ajustado ao risco", "Aproximação dinâmica entre preço e fundamentos"
+)
+
+# Cria a tabela usando o pacote kableExtra
+tab01 %>%
+  kable("latex",
+    booktabs = TRUE, 
+    longtable = TRUE,
+  ) %>%
+  kable_styling(
+    font_size = 8,
+    full_width = FALSE,
+    latex_options = c("repeat_header", "scale_down", "hold_position")) %>%
+  row_spec(0, bold = TRUE) %>%  # Linha 0 = cabeçalho em negrito
+  column_spec(3:5, width = "3cm")
+```
+
+Fonte: elaborada pelo autor.
+::: 
+
+
+
+
+# Metodologia {#sec-metodologia}
+
+## Dados {#sec-dados}
+
+A base de dados deste estudo combina informações contábeis, financeiras e 
+de mercado de companhias listadas na B3, obtidas por meio da plataforma 
+Economatica, com os fatores de risco disponibilizados pelo Núcleo de Estudos 
+em Finanças da Universidade de São Paulo (NEFIN) [@nefin2017methodology]. As 
+variáveis contábeis e financeiras foram empregadas na etapa de seleção dos 
+ativos, ao passo que os retornos acionários e os fatores de risco compuseram 
+a base mensal utilizada nas análises de desempenho e nas estimações 
+econométricas. No período integral do estudo, a amostra de retornos e 
+fatores abrange o período de abril de 2015 a novembro de 2025, totalizando 
+128 observações mensais.
+
+O universo inicial contemplou 366 empresas listadas na bolsa brasileira,
+incluindo companhias posteriormente removidas, com o objetivo de mitigar o
+viés de sobrevivência. Foram excluídas da base as empresas do setor
+financeiro, em razão das especificidades de sua estrutura patrimonial, de sua
+alavancagem e de seus demonstrativos contábeis, que dificultam a
+comparabilidade com os demais setores. Também foram excluídos ativos que não
+atenderam ao critério mínimo de negociação em 90% dos pregões considerados na
+triagem amostral, de modo a assegurar um patamar mínimo de liquidez e a
+aumentar a replicabilidade das estratégias avaliadas. Adicionalmente, foram
+removidas empresas com informações inconsistentes ou insuficientes para a
+aplicação dos critérios de seleção e para o acompanhamento de seus retornos ao
+longo da amostra.
+
+A base acionária utilizada na etapa final do estudo corresponde à versão 
+padronizada da Economatica empregada na preparação dos dados. Nessa base, os 
+retornos mensais das ações já se encontravam expressos em termos reais. Em 
+consequência, não foi necessária uma etapa adicional de deflação sobre os 
+retornos acionários utilizados na formação das carteiras. O tratamento 
+realizado sobre essa base concentrou-se, portanto, na organização temporal 
+das observações e na seleção dos ativos elegíveis segundo os critérios 
+definidos na estratégia empírica.
+
+Para a estimação dos modelos de apreçamento de ativos, utilizaram-se os 
+fatores de risco do NEFIN: o fator de mercado em excesso ao ativo livre de 
+risco ($RM-RF$), os fatores tamanho ($SMB$), valor ($HML$), momento 
+($WML$) e iliquidez ($IML$), além da taxa livre de risco. Esses fatores 
+são disponibilizados originalmente em frequência diária e em termos nominais. 
+A proxy de mercado empregada nas comparações também foi obtida a partir da 
+base do NEFIN, assegurando coerência entre o benchmark de mercado e os 
+fatores de risco utilizados nas regressões.
+
+A compatibilização entre os retornos mensais das carteiras e os fatores do 
+NEFIN exigiu dois procedimentos. O primeiro consistiu na agregação dos 
+fatores diários para a frequência mensal por composição geométrica dos 
+retornos simples dentro de cada mês. Esse procedimento foi aplicado ao fator 
+de mercado em excesso ao ativo livre de risco, aos fatores $SMB$, $HML$, 
+$WML$ e $IML$, bem como à taxa livre de risco. O segundo procedimento 
+consistiu na conversão desses retornos nominais para termos reais com base 
+na variação mensal do IPCA.
+
+Para os fatores expressos diretamente como retornos mensais, a conversão 
+para termos reais seguiu a forma exata, em termos brutos, da relação entre 
+retorno nominal, inflação e retorno real, consistente com @fisher1930theory:
+
+$$
+f_t^{real} = \frac{1 + f_t^{nom}}{1 + \pi_t} - 1,
+$$
+
+\noindent em que $f_t^{nom}$ representa o retorno nominal do fator no mês $t$ e $\pi_t$ 
+denota a inflação mensal medida pelo IPCA. Essa transformação foi aplicada 
+diretamente aos fatores $SMB$, $HML$, $WML$, $IML$ e à taxa livre 
+de risco.
+
+O tratamento do fator de mercado em excesso ao ativo livre de risco exigiu 
+uma etapa adicional. Inicialmente, reconstruiu-se o retorno nominal de mercado 
+a partir da identidade
+
+$$
+R_{m,t}^{nom} = (R_{m,t} - R_{f,t})^{nom} + R_{f,t}^{nom}.
+$$
+
+Em seguida, tanto o retorno nominal de mercado quanto a taxa livre de risco 
+nominal foram convertidos em termos reais:
+
+$$
+R_{f,t}^{real} = \frac{1 + R_{f,t}^{nom}}{1 + \pi_t} - 1
+$$
+
+$$
+R_{m,t}^{real} = \frac{1 + R_{m,t}^{nom}}{1 + \pi_t} - 1.
+$$
+
+Por fim, o fator de mercado em excesso ao ativo livre de risco em termos 
+reais foi obtido por:
+
+$$
+(R_{m,t} - R_{f,t})^{real} = R_{m,t}^{real} - R_{f,t}^{real}.
+$$
+
+Esse procedimento produziu uma base mensal de fatores reais
+temporalmente compatível com os retornos reais das carteiras.
+Consequentemente, as análises de desempenho e as estimações
+dos modelos de apreçamento foram conduzidas sobre bases homogêneas em 
+frequência mensal e em termos reais, assegurando consistência entre os 
+retornos das carteiras, o benchmark de mercado e os fatores de risco 
+empregados no estudo. Definida a base de dados e o tratamento das variáveis
+utilizadas para estimar os modelos de apreçamento, o passo seguinte 
+consiste em estabelecer os critérios empregados para selecionar, dentro 
+desse universo, os ativos elegíveis à composição das carteiras.
+
+
+## Seleção dos ativos
+
+A partir da base de dados descrita na @sec-dados, a seleção dos
+ativos foi realizada em duas etapas complementares. Na primeira,
+aplicaram-se filtros fundamentalistas inspirados na tradição de
+investimento em valor de @graham1934security, com adaptações ao mercado
+acionário brasileiro propostas por @palazzo2014filtros e @palazzo2018carteiras. 
+Na segunda, estimou-se o valor intrínseco das ações elegíveis e exigiu-se uma 
+margem de segurança mínima entre o preço de mercado e o valor estimado. A 
+estratégia, portanto, combina critérios de solidez econômico-financeira com 
+uma condição explícita de subavaliação relativa.
+
+A aplicação desses critérios foi realizada com base nas observações
+mensais registradas na base da Economatica para o mês de março de cada
+ano de formação das carteiras. Assim, tanto o preço de mercado utilizado
+no cálculo da margem de segurança quanto os indicadores empregados nos
+filtros fundamentalistas foram tomados a partir desse recorte temporal. No
+caso das carteiras formadas uma única vez, a seleção utilizou as
+informações observadas em março de 2015 e em março de 2020,
+respectivamente. No caso da estratégia com recomposição anual, o mesmo
+procedimento foi reaplicado em março de cada ano. Ressalte-se, contudo,
+que as variáveis contábeis utilizadas não correspondem necessariamente a
+um único horizonte informacional homogêneo, pois a própria base da
+Economatica incorpora indicadores definidos sobre janelas distintas,
+como valores de 12 meses, valores anuais e valores referentes ao
+exercício.
+
+### Filtros fundamentalistas
+
+Os filtros fundamentalistas utilizados neste estudo têm como referência a 
+abordagem de investimento em valor desenvolvida por @graham1934security e 
+operacionalizada, para o investidor defensivo, por @graham2003intelligent. 
+Essa abordagem enfatiza a seleção de empresas com fundamentos financeiros 
+sólidos, histórico consistente de resultados e preços de mercado compatíveis 
+com uma margem de segurança em relação ao valor econômico estimado.
+
+Em @graham2003intelligent, os critérios voltados ao investidor defensivo 
+incluem dimensões como porte da empresa, condição financeira, estabilidade 
+dos lucros, histórico de dividendos, crescimento dos resultados e limites 
+para múltiplos de mercado, especialmente preço/lucro (P/L) e preço/valor 
+patrimonial por ação (P/VPA). A aplicação direta desses parâmetros ao 
+mercado brasileiro, contudo, pode ser excessivamente restritiva, dadas 
+as diferenças institucionais, contábeis, macroeconômicas e de estrutura 
+de mercado entre a B3 e o mercado norte-americano no qual esses critérios 
+foram originalmente formulados.
+
+Por essa razão, este estudo considera as adaptações propostas por 
+@palazzo2014filtros e @palazzo2018carteiras, que reavaliaram os filtros 
+de Graham para empresas  listadas na B3. Com base nessas evidências e nas 
+características do período analisado, foram definidos filtros destinados a 
+preservar a lógica econômica da abordagem original, sem reduzir de forma 
+excessiva o número de empresas elegíveis.
+
+O primeiro filtro refere-se ao porte da empresa. Foram consideradas 
+elegíveis companhias com receita operacional bruta anual ou anualizada 
+superior a R$ 300 milhões. Esse critério segue a referência utilizada por 
+@palazzo2018carteiras e é compatível com a definição de empresa de grande 
+porte prevista na Lei nº 11.638/2007. O objetivo é restringir a amostra a 
+empresas com escala operacional relevante e maior disponibilidade de 
+informações contábeis.
+
+O segundo filtro corresponde à liquidez corrente. Foram selecionadas 
+empresas com liquidez corrente superior a 1,22, calculada pela razão 
+entre ativo circulante e passivo circulante. Embora @graham2003intelligent 
+indique um patamar mais conservador para esse indicador, o limite de 1,22 
+segue a adaptação proposta por @palazzo2018carteiras para o mercado brasileiro, 
+preservando a exigência de solvência de curto prazo sem eliminar parcela 
+excessiva das companhias listadas.
+
+O terceiro filtro refere-se à distribuição de dividendos. Foram 
+consideradas elegíveis empresas com pagamento ininterrupto de dividendos por, 
+no mínimo, cinco anos. Esse critério busca identificar companhias com geração 
+de caixa recorrente e política de remuneração ao acionista relativamente 
+estável. A exigência original associada ao investidor defensivo em 
+@graham2003intelligent é mais rigorosa, mas o horizonte de cinco anos 
+segue a adaptação empírica de @palazzo2018carteiras ao contexto brasileiro.
+
+O quarto filtro exige lucros positivos nos últimos cinco anos. A finalidade 
+desse critério é excluir empresas com histórico recente de prejuízos 
+recorrentes, mantendo a orientação de selecionar companhias com estabilidade 
+mínima de resultados. Assim como no caso dos dividendos, a adoção do 
+horizonte de cinco anos busca equilibrar rigor conceitual e viabilidade 
+empírica no mercado brasileiro.
+
+O critério de crescimento dos lucros não foi adotado neste estudo. 
+Embora @graham2003intelligent inclua a evolução dos lucros entre os 
+critérios do investidor defensivo, @palazzo2018carteiras reportam que a 
+inclusão conjunta desse filtro com os demais critérios pode reduzir o 
+desempenho ajustado ao risco das carteiras no mercado brasileiro. Além 
+disso, o período analisado neste estudo inclui episódios de instabilidade 
+macroeconômica, recessão e recuperação pós-pandemia, o que torna a 
+exigência de crescimento contínuo dos lucros particularmente restritiva.
+
+O quinto filtro corresponde ao limite de P/L inferior a 15. Esse parâmetro 
+segue a referência clássica apresentada por @graham2003intelligent para 
+evitar o pagamento de preços excessivos em relação aos lucros das empresas. 
+Embora @palazzo2018carteiras tenham considerado um limite mais restritivo 
+para o mercado brasileiro, este estudo preserva o patamar de 15, pois 
+múltiplos excessivamente baixos podem refletir deterioração esperada dos 
+lucros futuros e caracterizar potenciais armadilhas de valor.
+
+O sexto filtro corresponde ao limite de P/VPA inferior a 1,5. Esse critério 
+também segue a orientação de @graham2003intelligent e busca restringir a 
+seleção a ações negociadas a preços moderados em relação ao valor patrimonial 
+contábil. A adoção desse limite é consistente com a tradição de investimento 
+em valor e com a literatura empírica que associa características de valor, 
+como book-to-market elevado, aos retornos esperados das ações.
+
+Assim, os filtros fundamentalistas adotados neste estudo foram: receita 
+operacional bruta superior a R$ 300 milhões; liquidez corrente superior 
+a 1,22; pagamento ininterrupto de dividendos por cinco anos; lucros 
+positivos nos últimos cinco anos; P/L inferior a 15; e P/VPA inferior 
+a 1,5. O critério de crescimento dos lucros foi deliberadamente excluído 
+da regra de seleção.
+
+A @tbl-2 apresenta a comparação entre os critérios originais de 
+@graham2003intelligent e as adaptações propostas por 
+@palazzo2018carteiras.
+
+
+```{r}
+#| label: tbl-2
+#| tbl-cap: "Comparação entre os filtros de Graham (2007) e Palazzo et al. (2018)."
+#| tbl-pos: "H"
+#| echo: false
+
+tab02 <- data.frame(
+  Numero = c(1, 2, 3, 4, 5, 6, 7),
+  Graham = c(
+    "Tamanho apropriado: receita mínima de US\\$ 100 milhões para empresas industriais e ativos totais de US\\$ 50 milhões para concessionárias.",
+    "Condição financeira forte: liquidez corrente (ativos circulantes ÷ passivo circulante) maior que 2; dívida de longo prazo inferior ao patrimônio líquido.",
+    "Dividendos ininterruptos por pelo menos 20 anos.",
+    "Sem prejuízos nos últimos 10 anos.",
+    "Crescimento mínimo de 1/3 no lucro por ação (LPA) nos últimos 10 anos.",
+    "P/L (Preço sobre Lucro) não deve exceder 15 vezes a média dos lucros dos últimos 3 anos.",
+    "P/VPA (Preço sobre Valor Patrimonial) não deve ser maior que 1{,}5."
+  ),
+  Palazzo = c(
+    "Receita operacional bruta anual ou anualizada superior a R\\$ 300 milhões.",
+    "Liquidez corrente superior a 1{,}22.",
+    "Dividendos ininterruptos por pelo menos 5 anos.",
+    "Lucros positivos nos últimos 5 anos.",
+    "Crescimento de lucros de pelo menos 2{,}66\\% ao ano.",
+    "P/L inferior a 7{,}0.",
+    "P/VPA inferior a 1{,}0."
+  )
+)
+
+colnames(tab02) <- c("Nº", "Critérios de Graham (2007)", "Critérios de Palazzo et al. (2018)")
+
+tab02 %>%
+  kable("latex",
+        booktabs = TRUE,
+        align = c("c", "l", "l"),
+        escape = FALSE) %>%
+  kable_styling(
+    latex_options = c("HOLD_position"),
+    font_size = 11,
+    full_width = TRUE
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "1cm") %>%
+  column_spec(2, width = "6.5cm") %>%
+  column_spec(3, width = "6.5cm")
+```
+
+
+### Valor intrínseco e margem de segurança
+
+Após a aplicação dos filtros fundamentalistas, estimou-se o valor intrínseco 
+das ações elegíveis com base na fórmula associada à abordagem de Graham:
+
+$$
+VI = \sqrt{22,5 \times LPA \times VPA}
+$$
+
+\noindent em que $VI$ representa o valor intrínseco da ação, $LPA$ corresponde 
+ao lucro por ação e $VPA$ corresponde ao valor patrimonial por ação. A 
+constante 22,5 resulta da combinação dos limites máximos de $P/L$ igual a 15 
+e $P/VPA$ igual a 1,5, ambos associados aos critérios de prudência discutidos 
+por @graham2003intelligent.
+
+Neste estudo, optou-se por manter a constante original de 22,5, apesar 
+das diferenças entre o ambiente de juros do mercado brasileiro e o 
+contexto norte-americano em que a regra foi originalmente formulada. 
+Essa decisão busca preservar a estrutura clássica da estratégia e evitar 
+a introdução de ajustes discricionários que poderiam reduzir a 
+comparabilidade dos resultados com a literatura de *value investing*.
+
+A seleção final dos ativos exigiu que o preço de mercado estivesse 
+suficientemente abaixo do valor intrínseco estimado. Para isso, calculou-se 
+a margem de segurança da seguinte forma:
+
+$$
+MOS = \frac{VI - P}{VI}
+$$
+
+\noindent em que $MOS$ representa a margem de segurança e $P$ representa o preço 
+de mercado da ação. Foram consideradas elegíveis para composição das 
+carteiras apenas as ações com margem de segurança mínima de 33%:
+
+$$
+MOS \geq 0,33
+$$
+
+Esse critério equivale a exigir que a ação seja negociada por, no 
+máximo, aproximadamente dois terços de seu valor intrínseco estimado. 
+A margem de segurança é um elemento central da tradição de investimento 
+em valor de @graham1934security e @graham2003intelligent, pois busca 
+proteger o investidor contra erros de avaliação, deterioração inesperada 
+dos fundamentos e volatilidade dos preços de mercado.
+
+Ao combinar filtros fundamentalistas com a exigência de desconto em 
+relação ao valor intrínseco, a estratégia procura distinguir ações 
+apenas aparentemente baratas de ações potencialmente subavaliadas segundo 
+os princípios do investimento em valor.
+
+
+## Formação das carteiras
+
+Após a aplicação dos filtros fundamentalistas e do critério de margem de
+segurança, os ativos elegíveis foram organizados em quatro carteiras,
+definidas segundo o horizonte de investimento e a regra de recomposição
+adotada. A composição final de cada carteira, contudo, não decorreu apenas
+da aprovação dos ativos nas etapas de seleção. Em cada janela de
+investimento, impôs-se adicionalmente uma regra de completude,
+segundo a qual apenas permaneceram na carteira os ativos com observações
+mensais completas ao longo de todo o horizonte de retorno considerado.
+Desse modo, a amostra efetivamente utilizada nas análises corresponde ao
+subconjunto de ações que, além de satisfazer os critérios econômicos de
+seleção, apresentou série mensal integral no período relevante.
+
+Todas as carteiras foram construídas com ponderação igualitária. Assim, o
+retorno mensal da carteira $p$ no mês $t$ foi obtido como a média simples
+dos retornos dos $N_t$ ativos elegíveis no período:
+
+$$
+R_{p,t} = \frac{1}{N_t}\sum_{j=1}^{N_t} R_{j,t},
+$$
+
+em que $R_{p,t}$ denota o retorno da carteira no mês $t$, $R_{j,t}$
+representa o retorno do ativo $j$ no mesmo mês, e $N_t$ corresponde ao
+número de ativos mantidos na carteira. Nas carteiras de composição fixa,
+esse conjunto permaneceu constante ao longo da respectiva janela de
+investimento. Na carteira com recomposição anual, por sua vez, o número
+de ativos pôde variar entre segmentos sucessivos. Os retornos mensais dos
+ativos utilizados nessa etapa foram extraídos diretamente da base
+da Economatica, conforme descrito na @sec-dados. A
+partir dessas séries, os retornos das carteiras foram obtidos como médias
+simples dos retornos dos ativos elegíveis em cada período.
+
+A Carteira A corresponde à carteira formada em março de 2015 e observada
+de abril de 2015 a novembro de 2025. Como março foi tratado
+exclusivamente como mês de formação, a série de retornos teve início em
+abril de 2015. Nessa janela, a aplicação da regra de completude
+implicou a exclusão do ticker `SOND6`, de modo que a carteira final
+passou a conter apenas os ativos com série mensal completa até o final da
+amostra disponível.
+
+A Carteira B corresponde ao subperíodo de abril de 2015 a março de 2020.
+Essa carteira não resultou de uma nova aplicação dos critérios de seleção
+dentro do subperíodo. Preservou-se a composição já aprovada para a
+carteira formada em março de 2015 e restringiu-se apenas a janela
+temporal dos retornos. Esse procedimento permite avaliar o desempenho da
+mesma carteira originalmente formada em 2015 em um intervalo mais curto,
+sem redefinir *ex post* sua composição, preservando também o registro da
+exclusão de `SOND6`.
+
+A Carteira C corresponde à carteira formada em março de 2020, com
+retornos observados entre abril de 2020 e novembro de 2025. O
+procedimento adotado foi análogo ao da Carteira A: março foi tratado como
+mês de formação, os retornos passaram a ser medidos a partir de abril de
+2020, e a regra de completude foi aplicada à janela integral do
+período. Nessa carteira, os tickers `PATI3` e `LUXM4` foram excluídos
+por incompletude, permanecendo apenas os ativos com série mensal completa
+no horizonte analisado.
+
+A Carteira D corresponde à estratégia com recomposição anual, conforme 
+estratégia utilizada por @araujo2019misvaluation. Diferentemente das carteiras anteriores, 
+sua composição não permaneceu fixa ao longo de toda a amostra. Em cada ano, a 
+carteira foi reformada em março a partir das listas anuais de ativos 
+previamente selecionados, e o segmento correspondente foi mantido de abril do 
+ano corrente a março do ano subsequente. Em cada uma das janelas anuais, 
+reaplicou-se a regra de completude, de modo que o retorno do segmento foi 
+calculado exclusivamente com base nos ativos sem lacunas de observação naquele
+intervalo. Os segmentos anuais foram, então, encadeados para formar uma
+única série mensal para o período de abril de 2015 a novembro de 2025.
+
+Como salvaguarda metodológica, previu-se que, caso nenhum ativo
+permanecesse elegível em determinado ano após a aplicação da regra de
+completude estrita, o segmento correspondente seria representado pelo
+retorno do ativo livre de risco do NEFIN, evitando descontinuidade na
+série final. Essa situação, entretanto, não ocorreu na amostra utilizada.
+O último segmento anual, iniciado em abril de 2025, foi truncado em
+novembro de 2025 em razão do limite comum de disponibilidade das bases
+empregadas no estudo.
+
+A estrutura adotada permite examinar três dimensões da estratégia
+empírica. A primeira refere-se ao desempenho de longo prazo de uma
+carteira formada uma única vez e mantida ao longo de quase toda a
+amostra, representada pela Carteira A. A segunda diz respeito à
+estabilidade temporal da estratégia em dois recortes distintos, capturada
+pela comparação entre as Carteiras B e C. A terceira corresponde ao
+efeito da recomposição periódica da carteira, avaliado por meio da
+comparação entre a Carteira D e as carteiras de composição fixa.
+
+Após a definição das séries mensais de retorno das carteiras, cada base
+foi compatibilizada em frequência mensal com a carteira de mercado e com
+os fatores de risco do NEFIN, de modo a assegurar consistência temporal
+entre os retornos das carteiras, o benchmark de mercado e as variáveis
+utilizadas nas estimações multifatoriais.
+
+
+
+## Medidas de desempenho
+
+O desempenho das carteiras foi avaliado por meio de medidas de retorno e de 
+retorno ajustado ao risco. Para cada carteira e para a proxy de mercado, 
+foram calculados o retorno acumulado, o retorno anualizado e o Índice de 
+Sharpe Modificado, considerando a respectiva janela de análise. Essas 
+medidas permitem comparar as estratégias em termos de ganho total, 
+desempenho equivalente anual e retorno ajustado a uma medida de perda 
+potencial.
+
+O retorno acumulado foi obtido por composição geométrica dos retornos 
+reais mensais. Para uma carteira $p$, em uma janela com $T$ observações 
+mensais, essa medida é dada por:
+
+$$
+R_{p,acum} = \prod_{t=1}^{T}(1 + R_{p,t}) - 1,
+$$
+
+\noindent em que $R_{p,t}$ representa o retorno real da carteira $p$ no mês $t$. 
+Esse procedimento mensura o retorno total obtido ao longo do horizonte
+analisado e preserva a natureza multiplicativa dos retornos simples.
+
+O retorno anualizado foi calculado como a taxa geométrica equivalente 
+anual da série de retornos mensais:
+
+$$
+R_{p,anual} =
+\left[\prod_{t=1}^{T}(1 + R_{p,t})\right]^{12/T} - 1.
+$$
+
+Essa medida permite comparar carteiras avaliadas em horizontes temporais 
+distintos, como o período integral e os subperíodos considerados no estudo.
+
+Como medida de desempenho ajustado ao risco, utilizou-se o Índice de Sharpe 
+Modificado. Diferentemente do Índice de Sharpe tradicional, que utiliza o 
+desvio-padrão dos retornos como medida de risco, o Índice de Sharpe 
+Modificado substitui essa medida pelo Value at Risk modificado. Neste estudo, 
+o VaR utilizado no denominador corresponde ao VaR modificado de 
+Cornish-Fisher, que ajusta o VaR paramétrico para incorporar assimetria 
+e excesso de curtose da distribuição dos retornos.
+
+O Índice de Sharpe Modificado da carteira $p$ foi definido como:
+
+$$
+SM_p = \frac{\overline{R_{p,t} - R_{f,t}}}{VaR^{mod}_p},
+$$
+
+\noindent em que $\overline{R_{p,t} - R_{f,t}}$ representa o retorno médio real da 
+carteira em excesso à taxa livre de risco real, e $VaR^{mod}_p$ representa 
+o VaR modificado da carteira no período analisado. Como o VaR é interpretado 
+como medida positiva de perda potencial, valores mais elevados do índice 
+indicam maior retorno excedente por unidade de perda potencial estimada.
+
+A utilização do VaR modificado é adequada para séries de retornos acionários, 
+que frequentemente apresentam assimetria, excesso de curtose e afastamentos 
+em relação à normalidade. Dessa forma, a medida de desempenho ajustado ao 
+risco empregada neste estudo é mais sensível à presença de caudas pesadas 
+do que medidas baseadas exclusivamente na volatilidade.
+
+As medidas de desempenho foram calculadas com apoio do pacote 
+PerformanceAnalytics da linguagem R [@peterson2026performanceanalytics].
+
+
+
+## Modelos de apreçamento de ativos
+
+Para avaliar se as carteiras geraram retornos anormais após o ajuste por
+fatores sistemáticos de risco, foram estimados modelos de apreçamento de
+ativos em frequência mensal. Os fatores utilizados nas estimações foram
+obtidos da base do NEFIN, que disponibiliza fatores de risco para o mercado
+acionário brasileiro construídos a partir de carteiras formadas com ações
+elegíveis da Bovespa/B3 [@nefin2017methodology].
+
+Na metodologia do NEFIN, a carteira de mercado é formada pelas ações
+elegíveis e seu retorno é calculado com ponderação pelo valor de mercado.
+O fator de mercado corresponde à diferença entre o retorno dessa carteira
+de mercado e a taxa livre de risco diária, calculada a partir do DI Swap
+de 30 dias. Os demais fatores utilizados neste estudo representam retornos
+de carteiras *long-short* construídas com base em tamanho, razão
+*book-to-market*, momento e iliquidez [@nefin2017methodology].
+
+As especificações estimadas seguem a tradição dos modelos fatoriais de
+apreçamento de ativos. Parte-se do CAPM, acrescentam-se os fatores tamanho
+e valor do modelo de três fatores de @fama1993common, incorpora-se o fator
+momento em linha com @carhart1997persistence e, por fim, adiciona-se o
+fator de iliquidez disponibilizado pelo NEFIN.
+
+Em todas as especificações, a variável dependente corresponde ao retorno
+real da carteira em excesso à taxa livre de risco real:
+
+$$
+R_{p,t} - R_{f,t},
+$$
+
+em que $R_{p,t}$ representa o retorno real da carteira $p$ no mês $t$, e
+$R_{f,t}$ representa a taxa livre de risco real no mesmo período. O
+intercepto de cada regressão, $\alpha_p$, é interpretado como o alfa da
+carteira, isto é, o retorno médio não explicado pelos fatores de risco
+incluídos na respectiva especificação.
+
+A primeira especificação estimada corresponde ao CAPM:
+
+$$
+R_{p,t} - R_{f,t}
+=
+\alpha_p + \beta_p (R_{m,t} - R_{f,t}) + \varepsilon_{p,t},
+$$
+
+em que $R_{m,t} - R_{f,t}$ representa o prêmio real de mercado no mês $t$,
+$\beta_p$ mede a exposição da carteira ao fator de mercado, e
+$\varepsilon_{p,t}$ representa o termo de erro.
+
+A segunda especificação corresponde ao modelo de três fatores de
+@fama1993common, que acrescenta ao fator de mercado os fatores tamanho e
+valor:
+
+$$
+R_{p,t} - R_{f,t}
+=
+\alpha_p + \beta_p (R_{m,t} - R_{f,t})
++ s_p SMB_t + h_p HML_t + \varepsilon_{p,t}.
+$$
+
+Nesse modelo, $SMB_t$ representa o fator tamanho do NEFIN, definido como o
+retorno de uma carteira comprada em ações de baixa capitalização e vendida
+em ações de alta capitalização. O fator $HML_t$ representa o fator valor,
+definido como o retorno de uma carteira comprada em ações com alta razão
+*book-to-market* e vendida em ações com baixa razão *book-to-market*. Os
+coeficientes $s_p$ e $h_p$ capturam, respectivamente, as exposições da
+carteira a esses fatores. A inclusão desses fatores é consistente com a
+evidência de @fama1992cross sobre a relevância de tamanho e razão
+*book-to-market* para a explicação dos retornos esperados das ações.
+
+A terceira especificação acrescenta o fator momento ao modelo de três
+fatores, em linha com a extensão proposta por @carhart1997persistence:
+
+$$
+R_{p,t} - R_{f,t}
+=
+\alpha_p + \beta_p (R_{m,t} - R_{f,t})
++ s_p SMB_t + h_p HML_t + w_p WML_t + \varepsilon_{p,t}.
+$$
+
+O fator $WML_t$ representa o fator momento do NEFIN, definido como o retorno
+de uma carteira comprada em ações vencedoras e vendida em ações perdedoras,
+classificadas segundo o desempenho passado. O coeficiente $w_p$ mede a
+exposição da carteira a esse fator.
+
+Por fim, estimou-se uma especificação de cinco fatores baseada nos fatores
+do NEFIN, incorporando o fator de iliquidez ao conjunto formado por mercado,
+tamanho, valor e momento:
+
+$$
+R_{p,t} - R_{f,t}
+=
+\alpha_p + \beta_p (R_{m,t} - R_{f,t})
++ s_p SMB_t + h_p HML_t + w_p WML_t + l_p IML_t
++ \varepsilon_{p,t}.
+$$
+
+Nessa especificação, $IML_t$ representa o fator iliquidez, definido como o
+retorno de uma carteira comprada em ações ilíquidas e vendida em ações
+líquidas. O coeficiente $l_p$ mede a exposição da carteira ao prêmio
+associado à iliquidez. A inclusão desse fator é relevante no mercado
+acionário brasileiro, caracterizado por diferenças expressivas de liquidez
+entre os ativos negociados.
+
+Os modelos foram estimados separadamente para cada carteira e para a 
+respectiva janela de análise, por meio de regressões lineares em frequência 
+mensal. A comparação entre as especificações permite verificar se o alfa 
+permanece positivo e estatisticamente significativo após a inclusão 
+progressiva dos fatores de mercado, tamanho, valor, momento e iliquidez. 
+Dessa forma, a análise dos interceptos estimados permite avaliar se o 
+desempenho das carteiras está associado apenas à exposição sistemática a 
+fatores de risco ou se há componente de retorno não capturado pelas 
+especificações de apreçamento utilizadas. A inferência estatística foi 
+conduzida com erros-padrão robustos à heterocedasticidade, calculados 
+com a correção HC3 da matriz de covariância, conforme @mackinnonwhite1985covariance. A 
+adoção dessa correção se justifica por seu uso consolidado na literatura 
+empírica e por seu desempenho mais conservador em amostras finitas, em 
+comparação com correções robustas mais simples consistentes à 
+heterocedasticidade, que podem produzir inferência excessivamente otimista, 
+como discutem @longervin2000standarderrors. Considerando as dimensões amostrais das 
+janelas analisadas nesta dissertação, essa escolha mostra-se adequada 
+para tornar a inferência mais prudente e menos sensível a possíveis 
+violações da hipótese de homocedasticidade dos resíduos. A estimação dos 
+modelos foi executada com a linguagem R [@rcoreteam2025r].
+
+
+## Diagnósticos dos modelos
+
+Após a estimação dos modelos de apreçamento de ativos, foram realizados 
+diagnósticos sobre os resíduos das regressões. Especificamente, 
+aplicaram-se o teste RESET de Ramsey, o teste de White, o teste de 
+Breusch-Godfrey e o teste de Shapiro-Wilk, com o objetivo de avaliar, 
+respectivamente, indícios de má especificação funcional, heterocedasticidade, autocorrelação serial e afastamento da normalidade dos resíduos. Esses 
+procedimentos foram empregados como instrumentos complementares de 
+avaliação da adequação econométrica das especificações estimadas e 
+também foram executados com a linguagem R.
+
+Como a inferência estatística dos coeficientes foi conduzida com 
+erros-padrão robustos à heterocedasticidade, calculados com a correção 
+HC3, os diagnósticos não têm por finalidade redefinir a estratégia 
+inferencial adotada, mas qualificar a interpretação dos resultados e 
+fornecer evidências adicionais sobre o comportamento dos resíduos. Assim, 
+a interpretação dos alfas das carteiras considerou conjuntamente sua 
+magnitude, sua significância estatística, sua estabilidade entre 
+especificações fatoriais e a evidência fornecida pelos testes quanto 
+à adequação funcional e estatística dos modelos estimados.
+
+
+
+
+
+# Resultados e Discussão {#sec-resultados}
+
+
+## Estatísticas descritivas e desempenho
+
+A @tbl-estatisticas-descritivas apresenta as estatísticas descritivas dos
+retornos reais mensais das carteiras analisadas e das respectivas carteiras
+de mercado do NEFIN. A @tbl-indicadores-desempenho complementa essa análise
+ao reportar o Índice de Sharpe Modificado, o retorno acumulado, o retorno
+anualizado e o número de observações de cada janela.
+
+Em todas as janelas analisadas, as carteiras formadas pela estratégia
+fundamentalista apresentaram médias mensais superiores às respectivas
+carteiras de mercado. No período integral, a carteira formada em 2015
+($C_A$) registrou média mensal de 1,21%, ante 0,60% da carteira de mercado
+($M_A$). No subperíodo de abril de 2015 a março de 2020, a média de
+$C_B$ foi de 1,15%, contra 0,49% de $M_B$. No subperíodo de abril de
+2020 a novembro de 2025, a média de $C_C$ foi de 1,30%, frente a 0,71%
+de $M_C$. A carteira com recomposição anual ($C_D$) apresentou a maior
+média mensal entre as carteiras analisadas, igual a 1,44%.
+
+A comparação entre média e dispersão mostra que o desempenho superior das
+carteiras não decorreu de menor volatilidade em todas as janelas. As
+carteiras de composição fixa apresentaram desvios-padrão superiores aos das
+respectivas carteiras de mercado, especialmente no subperíodo de 2015 a
+2020. A carteira com recomposição anual, por sua vez, combinou a maior média
+mensal com desvio-padrão de 6,09%, valor próximo ao observado para a carteira
+de mercado no período integral. As medidas de assimetria e curtose indicam
+assimetria negativa e caudas mais pesadas em parte relevante das séries, 
+particularmente nas janelas que incluem o choque de 2020.
+
+Os indicadores de desempenho reforçam a diferença entre as carteiras
+fundamentalistas e o mercado. No período integral, $C_A$ acumulou retorno
+real de 214,45%, em comparação com 71,14% de $M_A$. A carteira com
+recomposição anual apresentou o maior desempenho agregado, com retorno
+acumulado de 394,45% e retorno anualizado de 16,16%. Em comparação, a
+carteira de composição fixa formada em 2015 obteve retorno anualizado de
+11,34%. Esse contraste sugere que a reaplicação anual dos critérios de
+seleção esteve associada a desempenho superior no período analisado.
+
+
+\pagebreak[4]
+```{r}
+#| label: tbl-estatisticas-descritivas
+#| tbl-cap: "Estatísticas descritivas básicas dos retornos das carteiras analisadas e da carteira de mercado (NEFIN)."
+
+# A função `montar_tabela_descritiva_compacta()` organiza os dados 
+# para exibição compacta, e a função `imprimir_tabela_compacta_pdf()` 
+# formata a tabela para o PDF final.
+
+imprimir_tabela_compacta_pdf(
+  dados_tabela = montar_tabela_descritiva_compacta(lista_carteiras_resultados),
+  notas = c(
+    nota_tabela_descritiva_compacta,
+    fonte_artefatos
+  ),
+  usar_caption_kable = FALSE
+)
+```
+
+
+```{r}
+#| label: tbl-indicadores-desempenho
+#| tbl-cap: "Indicadores de desempenho das carteiras analisadas e da carteira de mercado (NEFIN)."
+
+imprimir_tabela_compacta_pdf(
+  dados_tabela = montar_tabela_desempenho_compacta(lista_carteiras_resultados),
+  notas = c(
+    nota_tabela_desempenho_compacta,
+    fonte_artefatos
+  ),
+  usar_caption_kable = FALSE
+)
+```
+\pagebreak[4]
+
+
+A superioridade das carteiras também aparece nos subperíodos. Entre abril de
+2015 e março de 2020, $C_B$ acumulou retorno real de 54,10%, ante 16,87%
+de $M_B$. Entre abril de 2020 e novembro de 2025, $C_C$ acumulou 111,68%,
+enquanto $M_C$ acumulou 46,44%. Esses resultados indicam que a estratégia
+apresentou desempenho superior ao benchmark tanto na janela anterior quanto
+na posterior a março de 2020, embora com diferentes níveis de volatilidade e
+assimetria dos retornos.
+
+O Índice de Sharpe Modificado aponta na mesma direção. A carteira com
+recomposição anual apresentou o maior índice, igual a 1,34. Entre as
+carteiras de composição fixa, o maior desempenho ajustado ao risco foi
+observado em $C_C$, com índice de 1,15, seguido por $C_A$, com índice de
+0,60. No subperíodo de 2015 a 2020, $C_B$ registrou índice de 0,31,
+enquanto a carteira de mercado apresentou valor negativo. Em conjunto, as
+evidências descritivas indicam que a estratégia baseada em filtros
+fundamentalistas, valor intrínseco e margem de segurança superou as
+carteiras de mercado correspondentes, com destaque para a versão com
+recomposição anual.
+
+A partir deste ponto, a discussão dos modelos de apreçamento baseia-se 
+nos intervalos de confiança e nos testes de significância reportados 
+nas tabelas de regressão, os quais foram obtidos com erros-padrão robustos 
+à heterocedasticidade pela correção HC3, conforme descrito na metodologia.
+
+
+
+## Carteiras de composição fixa
+
+### Carteira formada em 2015
+
+A @fig-retornos-acumulados-carteira-2015-2025 apresenta a evolução do
+retorno acumulado real da carteira formada em março de 2015 e mantida até
+novembro de 2025, em comparação com a carteira de mercado do NEFIN. Ao longo
+do período, a carteira fundamentalista acumulou retorno superior ao mercado,
+embora com oscilações relevantes, sobretudo nos episódios de maior estresse
+observados na amostra.
+
+
+```{r}
+#| label: fig-retornos-acumulados-carteira-2015-2025
+#| fig-cap: "Retornos acumulados reais: carteira formada em março de 2015 e observada de abril/2015 a novembro/2025, em comparação com a carteira de mercado (NEFIN)."
+#| fig-width: 6.2
+#| fig-height: 3.8
+
+# A função `grafico_retorno_acumulado()` recebe os dados da carteira e do 
+# mercado, e os parâmetros de ajuste para a posição dos rótulos e a expansão 
+# do eixo y, para criar o gráfico de retornos acumulados.
+grafico_retorno_acumulado(
+  dados_carteira = dados_2015_2025,
+  fonte_artefatos = fonte_artefatos,
+  nudge_y_mercado_nefin = 0.10,
+  expand_y_superior = 0.10
+)
+```
+
+
+A @tbl-teste-modelos-fundidos-carteira-2015-2025 reporta as estimativas dos
+modelos de apreçamento de ativos para a carteira formada em 2015. No CAPM, o
+beta estimado foi de 1,130, com intervalo de confiança de 95% entre 0,986 e
+1,274, indicando exposição ao fator de mercado ligeiramente superior à unidade.
+Com a inclusão dos fatores do NEFIN, o beta diminui para valores próximos de
+0,90, sugerindo que parte da exposição inicialmente atribuída ao mercado é
+absorvida pelos fatores tamanho, valor e iliquidez.
+
+Os resultados indicam exposição positiva aos fatores tamanho e valor. No
+modelo de três fatores, o coeficiente associado a $SMB$ foi de 0,385, com
+intervalo de confiança entre 0,189 e 0,581, enquanto o coeficiente associado a
+$HML$ foi de 0,185, com intervalo entre 0,019 e 0,351. Esses coeficientes
+permanecem positivos nas especificações de quatro e cinco fatores, indicando
+que a carteira formada em 2015 esteve associada a ações de menor capitalização
+e a características de valor mensuradas pela razão *book-to-market*.
+
+A inclusão do fator momento não altera substancialmente o ajuste do modelo. O
+coeficiente de $WML$ é positivo, mas seu intervalo de confiança inclui zero
+tanto na especificação de quatro fatores quanto na de cinco fatores. Por outro
+lado, o fator de iliquidez apresenta coeficiente positivo e estatisticamente
+relevante no modelo de cinco fatores, com estimativa de 0,410 e intervalo de
+confiança entre 0,208 e 0,611. Esse resultado sugere que parte do desempenho
+da carteira está associada à exposição a ativos menos líquidos.
+
+Os alfas estimados são positivos em todas as especificações, variando entre
+0,004 e 0,006 ao mês. Contudo, os intervalos de confiança incluem zero ou
+ficam no limite inferior da significância estatística, de modo que a evidência
+de retorno anormal para essa carteira deve ser interpretada com cautela. A
+principal evidência econométrica para a carteira formada em 2015 está,
+portanto, menos na significância do alfa e mais na sua exposição sistemática
+aos fatores tamanho, valor e iliquidez.
+
+O poder explicativo dos modelos aumenta com a inclusão dos fatores adicionais:
+o $R^2$ ajustado passa de 0,762 no CAPM para 0,847 na especificação de cinco
+fatores. Os testes de diagnóstico indicam heterocedasticidade no CAPM, mas as
+especificações multifatoriais não apresentam evidência relevante de
+heterocedasticidade ou autocorrelação serial. Por outro lado, os valores-p do
+teste RESET nas especificações multifatoriais sugerem possível limitação de
+forma funcional. Assim, os resultados para essa carteira indicam desempenho
+acumulado superior ao mercado e exposição relevante a fatores de risco, mas
+não fornecem evidência conclusiva de alfa estatisticamente distinto de zero.
+
+::: {.landscape}
+```{r}
+#| label: tbl-teste-modelos-fundidos-carteira-2015-2025
+#| tbl-cap: "Modelos de apreçamento de ativos: estimativas e testes de diagnóstico, carteira (abr/2015-nov/2025)."
+
+# A função `ajustar_modelos()` estima os modelos de apreçamento de 
+# ativos para a carteira e o mercado,
+modelos_2015_2025 <- ajustar_modelos(dados_2015_2025)
+
+# A função `imprimir_tabela_modelos_fundidos_hc3()` formata os 
+# resultados dos modelos
+imprimir_tabela_modelos_fundidos_hc3(
+  lista_modelos = modelos_2015_2025,
+  notas = nota_tabela_modelos_fundidos
+)
+```
+:::
+
+
+
+### Carteira formada em 2015: subperíodo 2015--2020
+
+A @fig-retornos-acumulados-carteira-2015-2020 apresenta a evolução do
+retorno acumulado real da carteira formada em março de 2015, restringindo a
+análise ao subperíodo de abril de 2015 a março de 2020. Como descrito na
+metodologia, essa carteira preserva a composição definida em 2015, alterando
+apenas a janela de avaliação dos retornos. No período, a carteira acumulou
+retorno real de 54,10%, enquanto a carteira de mercado do NEFIN acumulou
+16,87%.
+
+
+```{r}
+#| label: fig-retornos-acumulados-carteira-2015-2020
+#| fig-cap: "Retornos acumulados reais: carteira formada em março de 2015 e observada de abril/2015 a março/2020, em comparação com a carteira de mercado (NEFIN)."
+#| fig-width: 6.2
+#| fig-height: 3.8
+
+grafico_retorno_acumulado(
+  dados_carteira = dados_2015_2020,
+  fonte_artefatos = fonte_artefatos
+)
+```
+
+
+A @tbl-teste-modelos-fundidos-carteira-2015-2020 apresenta os modelos de
+apreçamento estimados para esse subperíodo. No CAPM, o beta da carteira foi
+estimado em 1,191, com intervalo de confiança entre 0,974 e 1,407, indicando
+sensibilidade ao mercado superior à unidade. Nas especificações
+multifatoriais, o beta se reduz para valores entre 0,884 e 0,959, sugerindo
+que parte da exposição inicialmente atribuída ao mercado é absorvida pelos
+fatores adicionais do NEFIN.
+
+
+::: {.landscape}
+```{r}
+#| label: tbl-teste-modelos-fundidos-carteira-2015-2020
+#| tbl-cap: "Modelos de apreçamento de ativos: estimativas e testes de diagnóstico, carteira (abr/2015-mar/2020)."
+
+modelos_2015_2020 <- ajustar_modelos(dados_2015_2020)
+
+imprimir_tabela_modelos_fundidos_hc3(
+  lista_modelos = modelos_2015_2020,
+  notas = nota_tabela_modelos_fundidos
+)
+```
+:::
+
+
+O fator tamanho apresenta o resultado mais expressivo entre os fatores
+adicionais. Nos modelos de três e quatro fatores, os coeficientes associados
+a $SMB$ foram, respectivamente, 0,626 e 0,628, com intervalos de confiança
+inteiramente positivos. Esse resultado indica exposição relevante a ações de
+menor capitalização no subperíodo. Na especificação de cinco fatores, contudo,
+o coeficiente de $SMB$ diminui para 0,185 e deixa de ser estatisticamente
+diferente de zero, sugerindo que parte dessa exposição pode estar relacionada
+à inclusão do fator de iliquidez.
+
+Os fatores valor, momento e iliquidez não apresentam evidência estatística
+clara nesse subperíodo. Os coeficientes associados a $HML$, $WML$ e $IML$
+possuem intervalos de confiança que incluem zero em todas as especificações
+em que aparecem. Assim, embora a carteira tenha apresentado desempenho
+acumulado superior ao mercado, os resultados dos modelos não indicam que esse
+desempenho esteja associado de forma estatisticamente precisa aos fatores
+valor, momento ou iliquidez nesse intervalo.
+
+Os alfas estimados são positivos em todas as especificações, variando entre
+0,006 e 0,008 ao mês. No entanto, os intervalos de confiança incluem zero em
+todos os modelos, de modo que a evidência de retorno anormal no subperíodo
+deve ser interpretada com cautela. O resultado sugere desempenho econômico
+superior ao benchmark, mas não fornece evidência estatística suficientemente
+forte de alfa positivo após o controle pelos fatores de risco.
+
+O poder explicativo dos modelos aumenta com a inclusão dos fatores do NEFIN:
+o $R^2$ ajustado passa de 0,769 no CAPM para 0,852 na especificação de cinco
+fatores. Os diagnósticos indicam autocorrelação serial no CAPM, enquanto as
+especificações multifatoriais reduzem esse problema. Por outro lado, os
+valores-p do teste RESET nas especificações de três, quatro e cinco fatores
+sugerem possível limitação de forma funcional. Em conjunto, os resultados
+apontam desempenho acumulado superior ao mercado no subperíodo, associado
+principalmente à exposição ao fator tamanho, mas sem evidência conclusiva de
+alfa estatisticamente distinto de zero.
+
+
+
+### Carteira formada em 2020
+
+A @fig-retornos-acumulados-carteira-2020-2025 apresenta a evolução do
+retorno acumulado real da carteira formada em março de 2020 e observada de
+abril de 2020 a novembro de 2025, em comparação com a carteira de mercado do
+NEFIN. No período, a carteira fundamentalista acumulou retorno real de
+111,68%, enquanto a carteira de mercado acumulou 46,44%. A diferença entre as
+séries sugere que a estratégia selecionada em 2020 capturou de forma mais
+intensa a recuperação observada após o choque inicial da pandemia.
+
+
+```{r}
+#| label: fig-retornos-acumulados-carteira-2020-2025
+#| fig-cap: "Retornos acumulados reais: carteira formada em março de 2020 e observada de abril/2020 a novembro/2025, em comparação com a carteira de mercado (NEFIN)."
+#| fig-width: 6.2
+#| fig-height: 3.8
+
+grafico_retorno_acumulado(
+  dados_carteira = dados_2020_2025,
+  fonte_artefatos = fonte_artefatos,
+  nudge_y_mercado_nefin = 0.06,
+  expand_y_superior = 0.10
+)
+```
+\pagebreak[4]
+
+A @tbl-teste-modelos-fundidos-carteira-2020-2025 apresenta os modelos de
+apreçamento estimados para essa carteira. No CAPM, o beta foi estimado em
+1,015, com intervalo de confiança entre 0,890 e 1,140, indicando exposição ao
+mercado próxima à unidade. Nas especificações multifatoriais, o beta permaneceu
+também próximo de um, variando entre 0,918 e 0,937, o que sugere que a carteira
+manteve sensibilidade relevante ao fator de mercado mesmo após a inclusão dos
+fatores adicionais do NEFIN.
+
+
+::: {.landscape}
+```{r}
+#| label: tbl-teste-modelos-fundidos-carteira-2020-2025
+#| tbl-cap: "Modelos de apreçamento de ativos: estimativas e testes de diagnóstico, carteira (abr/2020-nov/2025)."
+
+
+modelos_2020_2025 <- ajustar_modelos(dados_2020_2025)
+
+imprimir_tabela_modelos_fundidos_hc3(
+  lista_modelos = modelos_2020_2025,
+  notas = nota_tabela_modelos_fundidos
+)
+```
+:::
+
+Os coeficientes associados aos fatores tamanho e valor são positivos nas
+especificações em que aparecem, mas seus intervalos de confiança incluem zero.
+No modelo de três fatores, o coeficiente de $SMB$ foi de 0,247, enquanto o de
+$HML$ foi de 0,173. Na especificação de quatro fatores, os coeficientes
+permaneceram próximos desses valores, mas sem evidência estatística suficiente
+para afirmar exposição sistemática a esses fatores no subperíodo analisado.
+
+A inclusão do fator momento também não altera substancialmente os resultados.
+O coeficiente de $WML$ é positivo nas especificações de quatro e cinco fatores,
+mas os intervalos de confiança incluem zero. Assim, não há evidência clara de
+que o desempenho da carteira formada em 2020 esteja associado à exposição ao
+fator momento.
+
+O fator de iliquidez, por sua vez, apresenta coeficiente positivo e
+estatisticamente relevante na especificação de cinco fatores. A estimativa de
+$IML$ foi de 0,352, com intervalo de confiança entre 0,052 e 0,652. Esse
+resultado sugere que parte do desempenho da carteira no período posterior a
+2020 esteve associada à exposição a ativos menos líquidos, característica
+relevante no mercado acionário brasileiro.
+
+Os alfas estimados são positivos em todas as especificações, variando entre
+0,004 e 0,006 ao mês. No entanto, os intervalos de confiança incluem zero em
+todos os modelos, de modo que a evidência de retorno anormal após o controle
+pelos fatores de risco não é conclusiva para essa carteira. A superioridade
+observada nos retornos acumulados, portanto, parece estar associada sobretudo
+à exposição ao mercado e, na especificação mais ampla, ao fator de iliquidez.
+
+O poder explicativo dos modelos aumenta com a inclusão dos fatores adicionais.
+O $R^2$ ajustado passa de 0,761 no CAPM para 0,820 no modelo de cinco fatores.
+Os testes de diagnóstico indicam ausência de heterocedasticidade e de
+autocorrelação serial nas especificações estimadas. O teste de Shapiro-Wilk
+rejeita a normalidade dos resíduos no CAPM, mas essa evidência se enfraquece
+nos modelos multifatoriais. Em conjunto, os resultados indicam desempenho
+acumulado superior ao mercado no período de 2020 a 2025, com exposição
+relevante ao fator de iliquidez, mas sem evidência estatística conclusiva de
+alfa positivo.
+
+
+
+## Carteira com recomposição anual
+
+A @fig-retornos-acumulados-carteira-recomposicao-anual apresenta a evolução
+do retorno acumulado real da carteira com recomposição anual, observada de
+abril de 2015 a novembro de 2025, em comparação com a carteira de mercado do
+NEFIN. Essa estratégia reaplica anualmente os critérios fundamentalistas e a
+exigência de margem de segurança, permitindo que a composição da carteira se
+ajuste à disponibilidade de novas oportunidades de investimento ao longo do
+tempo.
+
+No período integral, a carteira com recomposição anual acumulou retorno real
+de 394,45%, resultado substancialmente superior aos 71,14% acumulados pela
+carteira de mercado no mesmo horizonte. Em termos anualizados, a estratégia
+alcançou retorno de 16,16% ao ano. Além disso, apresentou o maior Índice de
+Sharpe Modificado entre todas as carteiras analisadas, igual a 1,34. Esses
+resultados indicam que a recomposição anual esteve associada ao melhor
+desempenho absoluto e ajustado ao risco entre as estratégias avaliadas.
+
+
+```{r}
+#| label: fig-retornos-acumulados-carteira-recomposicao-anual
+#| fig-cap: "Retornos acumulados reais: carteira com recomposição anual e observada de abril/2015 a novembro/2025, em comparação com a carteira de mercado (NEFIN)."
+#| fig-width: 6.2
+#| fig-height: 3.8
+
+grafico_retorno_acumulado(
+  dados_carteira = dados_recomposicao_anual,
+  fonte_artefatos = fonte_artefatos,
+  nudge_y_mercado_nefin = 0.45
+)
+```
+
+
+A @tbl-teste-modelos-fundidos-carteira-recomposicao-anual reporta as
+estimativas dos modelos de apreçamento de ativos para a carteira com
+recomposição anual. Diferentemente das carteiras de composição fixa, essa
+estratégia apresentou alfa positivo e estatisticamente distinto de zero em
+todas as especificações. No CAPM, o alfa estimado foi de 0,009 ao mês, com
+intervalo de confiança entre 0,003 e 0,014. Nos modelos multifatoriais, os
+alfas permaneceram positivos, variando entre 0,008 e 0,010 ao mês, mesmo após
+o controle pelos fatores tamanho, valor, momento e iliquidez.
+
+
+::: {.landscape}
+```{r}
+#| label: tbl-teste-modelos-fundidos-carteira-recomposicao-anual
+#| tbl-cap: "Modelos de apreçamento de ativos: estimativas e testes de diagnóstico, carteira com recomposição anual (abr/2015-nov/2025)."
+
+modelos_recomposicao_anual <- ajustar_modelos(dados_recomposicao_anual)
+
+imprimir_tabela_modelos_fundidos_hc3(
+  lista_modelos = modelos_recomposicao_anual,
+  notas = nota_tabela_modelos_fundidos
+)
+```
+:::
+
+
+O beta de mercado permaneceu inferior à unidade em todas as especificações.
+No CAPM, o coeficiente foi de 0,881, com intervalo de confiança entre 0,801 e
+0,960. Após a inclusão dos fatores do NEFIN, o beta se reduziu para valores
+próximos de 0,74. Esse resultado sugere que a carteira com recomposição anual
+apresentou sensibilidade ao fator de mercado inferior à da carteira de mercado,
+ao mesmo tempo em que gerou retornos médios superiores no período analisado.
+
+Entre os fatores adicionais, o fator tamanho apresenta coeficientes positivos
+nos modelos de três e quatro fatores. As estimativas de $SMB$ foram,
+respectivamente, 0,253 e 0,252, com intervalos de confiança inteiramente
+positivos. Contudo, no modelo de cinco fatores, a inclusão de $IML$ reduz o
+coeficiente de $SMB$ para 0,088, com intervalo de confiança que inclui zero.
+Esse padrão sugere que parte da exposição originalmente atribuída ao fator
+tamanho pode estar relacionada à iliquidez dos ativos selecionados.
+
+O fator valor, medido por $HML$, não apresentou evidência estatística clara em
+nenhuma das especificações. Os coeficientes foram positivos, mas seus
+intervalos de confiança incluíram zero. Esse resultado é relevante para a
+interpretação da estratégia, pois indica que o desempenho da carteira com
+recomposição anual não parece ser explicado apenas pela exposição ao fator
+valor construído a partir da razão *book-to-market*. A noção de valor
+utilizada na estratégia, baseada em filtros fundamentalistas, valor intrínseco
+e margem de segurança, parece capturar uma dimensão diferente daquela
+representada exclusivamente por $HML$.
+
+O fator momento também não se mostrou relevante para explicar os retornos da
+carteira. Os coeficientes de $WML$ foram negativos nas especificações de
+quatro e cinco fatores, mas os intervalos de confiança incluíram zero. Assim,
+não há evidência de que a estratégia tenha dependido de exposição sistemática
+a ações vencedoras no passado recente. Esse resultado é consistente com a
+natureza fundamentalista da regra de seleção, que não utiliza informações de
+momentum como critério de formação das carteiras.
+
+O fator de iliquidez, por sua vez, apresentou coeficiente positivo e
+estatisticamente relevante no modelo de cinco fatores. A estimativa de $IML$
+foi de 0,300, com intervalo de confiança entre 0,093 e 0,507. Esse resultado
+indica que parte do desempenho da carteira com recomposição anual esteve
+associada à exposição a ativos menos líquidos. Ainda assim, a permanência de
+alfa positivo e estatisticamente distinto de zero na especificação de cinco
+fatores sugere que a iliquidez não explica integralmente o retorno excedente
+da estratégia.
+
+O poder explicativo dos modelos aumenta com a inclusão dos fatores adicionais:
+o $R^2$ ajustado passa de 0,743 no CAPM para 0,794 no modelo de cinco fatores.
+Os testes de diagnóstico não indicam heterocedasticidade nas especificações
+estimadas. No CAPM, há evidência marginal de autocorrelação serial e de
+afastamento da normalidade dos resíduos. Nas especificações multifatoriais,
+esses indícios deixam de aparecer, e os testes de Breusch-Godfrey e
+Shapiro-Wilk passam a apresentar valores-p superiores aos níveis usuais de
+significância.
+
+Em conjunto, os resultados da carteira com recomposição anual constituem a
+evidência mais favorável à estratégia analisada. A carteira apresentou o maior
+retorno acumulado, o maior retorno anualizado, o maior Índice de Sharpe
+Modificado e alfas positivos em todas as especificações de apreçamento. A
+comparação com a carteira de composição fixa formada em 2015 sugere que a
+reaplicação anual dos critérios de seleção adicionou valor no período
+analisado, ao permitir a atualização da carteira em função das condições
+fundamentalistas e de preço observadas em cada ano.
+
+
+
+
+
+# Conclusão {#sec-conclusao}
+
+De forma geral, os resultados indicam que a estratégia baseada em filtros
+fundamentalistas, valor intrínseco e margem de segurança apresentou desempenho
+superior ao mercado no período analisado. Essa evidência é particularmente
+forte para a carteira com recomposição anual, formada pela reaplicação anual
+dos critérios de seleção e observada de abril de 2015 a novembro de 2025. Essa
+carteira obteve o maior retorno acumulado, o maior retorno anualizado, o maior
+Índice de Sharpe Modificado e alfas positivos e estatisticamente
+significativos em todas as especificações de apreçamento estimadas. 
+Essa evidência deve ser interpretada à luz de inferência estatística baseada 
+em erros-padrão robustos à heterocedasticidade, com correção HC3, o 
+que reforça o rigor das conclusões sobre os alfas estimados.
+
+Embora a exposição aos fatores tamanho ($SMB$) e iliquidez ($IML$) auxilie na
+explicação da dinâmica dos retornos, especialmente na carteira com
+recomposição anual, esses fatores não eliminam integralmente o desempenho
+excedente da estratégia. Na especificação de quatro fatores, o coeficiente
+associado a $SMB$ foi positivo e estatisticamente relevante para a carteira com
+recomposição anual. Na especificação de cinco fatores, a inclusão de $IML$
+reduziu a magnitude do coeficiente de $SMB$, sugerindo que parte da exposição
+a empresas de menor capitalização pode estar relacionada à iliquidez dos
+ativos selecionados. Ainda assim, o alfa dessa carteira permaneceu positivo e
+estatisticamente distinto de zero após o controle pelos fatores de mercado,
+tamanho, valor, momento e iliquidez.
+
+Diferentemente da hipótese de que o desempenho superior seria integralmente
+absorvido pelo controle por fatores de risco, os resultados da carteira com
+recomposição anual sugerem que a aplicação sistemática dos critérios de valor
+intrínseco e margem de segurança esteve associada à geração de retorno
+excedente no período analisado. Para as carteiras de composição fixa, os
+resultados também apontam desempenho acumulado superior ao mercado, embora a
+evidência de alfa estatisticamente distinto de zero seja menos robusta do que
+na estratégia com recomposição anual.
+
+O incremento do poder explicativo à medida que novos fatores foram adicionados
+também merece destaque. Na carteira com recomposição anual, o $R^2$ ajustado
+passou de 0,743 no CAPM para 0,794 na especificação de cinco fatores,
+indicando que os modelos multifatoriais com dados do NEFIN descrevem melhor a
+dinâmica dos retornos da estratégia. Contudo, a permanência de alfa positivo e
+significativo na especificação mais completa sugere que os fatores
+considerados não exaurem a explicação do desempenho da carteira com
+recomposição anual.
+
+A comparação entre as estratégias reforça a relevância da recomposição anual.
+A carteira com recomposição anual atingiu retorno acumulado de 394,45% e
+Índice de Sharpe Modificado de 1,34, frente a 71,14% e 0,12 da carteira de
+mercado no mesmo período. Esses resultados sugerem que a reaplicação periódica
+dos critérios de Graham, combinando filtros fundamentalistas, valor intrínseco
+e margem de segurança, esteve associada a desempenho superior ao da estratégia
+de composição fixa e ao benchmark de mercado.
+
+Em síntese, as evidências indicam que o *Value Investing*, operacionalizado por
+meio de critérios inspirados em Graham e adaptados ao mercado brasileiro 
+por @palazzo2014filtros e @palazzo2018carteiras, permanece uma abordagem 
+relevante para a construção de carteiras no contexto analisado. A margem de 
+segurança exerce papel central na estratégia, ao impor uma restrição adicional 
+de preço em relação ao valor intrínseco estimado. Os resultados são compatíveis 
+com a existência de oportunidades de retorno não integralmente capturadas 
+pelos fatores de risco utilizados, especialmente quando os critérios de 
+seleção são reaplicados de forma periódica.
+
+Não obstante os resultados obtidos, algumas limitações devem ser reconhecidas.
+Primeiro, a manutenção da constante 22,5 na fórmula de valor intrínseco,
+originalmente associada aos múltiplos máximos de P/L e P/VPA da abordagem de
+Graham, pode não refletir integralmente o custo de oportunidade do capital em
+um ambiente de juros historicamente elevados como o brasileiro. Segundo, a
+estratégia de ponderação igualitária (*equally weighted*), embora adequada para
+avaliar o desempenho médio dos ativos selecionados, pode apresentar restrições
+de implementação para investidores sujeitos a limites de liquidez, sobretudo
+quando parte das empresas selecionadas pertence ao segmento de menor
+capitalização. Terceiro, o período analisado, de 2015 a 2025, compreende
+ciclos econômicos específicos do Brasil, incluindo a recessão de 2015--2016, a
+recuperação posterior e os efeitos da pandemia de 2020, o que limita a
+generalização dos resultados para outros contextos macroeconômicos. 
+
+Por fim, os retornos reportados não incorporam custos de transação, impostos
+nem eventuais perdas associadas à execução das ordens de compra e venda,
+especialmente em ativos de menor liquidez. Essa simplificação pode
+superestimar o desempenho efetivamente obtido por um investidor real,
+sobretudo na estratégia com recomposição anual, que exige negociação
+periódica dos ativos.
+
+Essas limitações apontam caminhos concretos para investigações futuras.
+Sugere-se que novos estudos busquem calibrar o multiplicador 22,5 às
+especificidades brasileiras, desenvolvendo modelos que ajustem a constante
+de forma dinâmica em função da inflação acumulada, do custo de oportunidade
+medido pela Taxa Selic ou de outras medidas de juros reais. Uma adaptação da
+fórmula de Graham que incorpore o prêmio de risco país ou variações na taxa
+de desconto implícita nos múltiplos P/L e P/VPA poderia refinar a estimativa
+do valor intrínseco e a aplicação da margem de segurança em cenários de juros
+reais voláteis. Além disso, pesquisas futuras podem avaliar a robustez da
+estratégia sob diferentes regras de ponderação e recomposição, incorporando
+custos de transação, restrições de liquidez e impostos, de modo a aproximar
+os resultados das condições efetivas de implementação por investidores reais.
+
+
+
+
+
+# Referências {#sec-referencias .unnumbered}
+
+::: {#refs}
+:::
+
+
+
+
+<!--
+Pós-textuais opcionais:
+
+\appendix
+
+# Título do Apêndice
+
+Se necessário, descomente esta seção para apresentar materiais 
+complementares neste apêndice. 
+
+Se não houver apêndice, apague esta seção de comentários.
+-->
