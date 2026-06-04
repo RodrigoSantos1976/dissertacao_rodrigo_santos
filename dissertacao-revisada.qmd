@@ -74,11 +74,11 @@ execute:
   message: false
 bibliography: referencias.bib
 nocite: |
-  @salgueiro2007comparacao, @pinheiro2009value, @almeida2011graham, 
-  @holloway2012graham, @palazzo2014filtros, @holloway2013value, 
-  @zeidler2014magic, @palazzo2018carteiras, @almeida2019value, 
-  @rodrigues2021estrategia, @conceicao2021graham, @batista2022estrategia, 
-  @rossijunior2022filtros
+  @salgueiro2007comparacao, @passos2009estrategias, @almeida2011graham, 
+  @holloway2012filosofia, @palazzo2014filtros, @holloway2013factors, 
+  @zeidler2014eficiencia, @palazzo2018carteiras, @almeida2019value, 
+  @rodrigues2021efetividade, @conceicao2021analise, @batista2022estrategia, 
+  @rossijunior2022value,@galdi2016value
 csl: associacao-brasileira-de-normas-tecnicas-ipea.csl
 reference-section-title: Referências
 crossref:
@@ -353,7 +353,7 @@ consolidou essa abordagem ao adaptar tais fatores às especificidades do
 mercado local, fornecendo uma base rigorosa para o apreçamento de ativos 
 no país.
 
-Apesar da consolidação dessa agenda de pesquisa, a literatura nacional sobre Value Investing concentrou-se predominantemente na aplicação dos filtros quantitativos de Graham — múltiplos de mercado, indicadores de solvência e consistência de resultados —, empregados, em sua maioria, como proxies ou aproximações do valor das empresas @palazzo2018carteiras; @rodrigues2021estrategia. Como evidencia a Tabela 2.1, são escassos os trabalhos que operacionalizam diretamente a fórmula de valor intrínseco proposta por Graham e que impõem uma exigência explícita e quantificada de margem de segurança como critério vinculante de seleção. Soma-se a isso o fato de que poucos estudos submetem os retornos resultantes a uma sequência completa de modelos multifatoriais — do CAPM ao modelo de cinco fatores do NEFIN — com inferência robusta à heterocedasticidade, de modo a distinguir se o desempenho observado decorre de retornos anormais (alfa) ou de prêmios por exposição a fatores de risco sistemáticos. Tampouco se isola o efeito da reaplicação periódica dos critérios de seleção sobre a geração desses retornos, lacuna endereçada por @rossijunior2022filtros. É nesse conjunto de lacunas que se insere o presente estudo.
+Apesar da consolidação dessa agenda de pesquisa, a literatura nacional sobre Value Investing concentrou-se predominantemente na aplicação dos filtros quantitativos de Graham — múltiplos de mercado, indicadores de solvência e consistência de resultados —, empregados, em sua maioria, como proxies ou aproximações do valor das empresas @palazzo2018carteiras; @rodrigues2021efetividade. Como evidencia a Tabela 2.1, são escassos os trabalhos que operacionalizam diretamente a fórmula de valor intrínseco proposta por Graham e que impõem uma exigência explícita e quantificada de margem de segurança como critério vinculante de seleção. Soma-se a isso o fato de que poucos estudos submetem os retornos resultantes a uma sequência completa de modelos multifatoriais — do CAPM ao modelo de cinco fatores do NEFIN — com inferência robusta à heterocedasticidade, de modo a distinguir se o desempenho observado decorre de retornos anormais (alfa) ou de prêmios por exposição a fatores de risco sistemáticos. Tampouco se isola o efeito da reaplicação periódica dos critérios de seleção sobre a geração desses retornos, lacuna endereçada por @rossijunior2022value. É nesse conjunto de lacunas que se insere o presente estudo.
 
 Sob esta ótica, a presente pesquisa tem como objetivo central analisar o 
 desempenho de carteiras de ações construídas com base na fórmula de valor 
@@ -446,7 +446,7 @@ apenas quando seu preço se encontra substancialmente abaixo do valor
 intrínseco reduz a probabilidade de perdas permanentes de capital. Estudos 
 recentes reforçam que essa proteção é particularmente relevante em mercados 
 emergentes, onde níveis mais elevados de incerteza podem gerar maior 
-volatilidade dos preços @rossijunior2022filtros.
+volatilidade dos preços @rossijunior2022value.
 
 Além do critério de preço, Graham propõe um conjunto de filtros quantitativos 
 que funcionam como uma "camada de solvência", garantindo que o investidor 
@@ -581,7 +581,7 @@ adaptações metodológicas necessárias ao contexto emergente, como ajustes
 em múltiplos de preço e a introdução de modelos de precificação multifatoriais 
 para validar retornos anormais.
 
-As iniciativas pioneiras de @salgueiro2007comparacao e @pinheiro2009value 
+As iniciativas pioneiras de @salgueiro2007comparacao e @passos2009estrategias 
 demonstraram a eficácia dos filtros de Graham no mercado brasileiro. Ambos 
 os autores observaram desempenhos acumulados expressivos (646% e 566%, 
 respectivamente), superando amplamente o Ibovespa no início da década de 
@@ -602,38 +602,38 @@ pagamento contínuo de dividendos, ao crescimento decenal dos lucros e ao
 produto P/L x P/VPA, que apresentaram bom desempenho quando testados 
 isoladamente, manifestaram um efeito negativo na performance quando utilizados 
 de forma conjunta. Na sequência dessa linha de pesquisa, 
-@rodrigues2021estrategia avançaram ao propor a hierarquização desses filtros, 
+@rodrigues2021efetividade avançaram ao propor a hierarquização desses filtros, 
 priorizando aqueles com maior poder preditivo e utilizando benchmarks mais 
 rigorosos, como o CDI e o IBrX.
 
 A literatura nacional também explorou variações modernas do investimento em 
-valor, notadamente a Magic Formula de Joel Greenblatt. @zeidler2014magic 
+valor, notadamente a Magic Formula de Joel Greenblatt. @zeidler2014eficiencia 
 introduziu a estratégia no Brasil, demonstrando que a combinação de ROIC e 
 Earnings Yield gerava carteiras com retornos anormais e menor risco sistemático. 
-Estudos subsequentes de @milane2016value e @conceicao2021graham validaram a 
+Estudos subsequentes de @milane2016teste e @conceicao2021analise validaram a 
 robustez dessa abordagem em diferentes horizontes e tamanhos de carteira, 
 reforçando a ideia de que a integração entre valor relativo e qualidade 
 operacional (rentabilidade) é um mecanismo eficiente de seleção de ativos 
 na B3.
 
 Recentemente, a pesquisa brasileira passou a focar na dinâmica das carteiras 
-e em modelos de apreçamento mais complexos. @rossijunior2022filtros introduziu 
+e em modelos de apreçamento mais complexos. @rossijunior2022value introduziu 
 o conceito de rebalanceamento periódico semestral, demonstrando que a 
 atualização sistemática das carteiras supera o modelo Buy and Hold ao 
 forçar a convergência contínua entre preço e fundamentos.
 
-No âmbito da validação estatística, @domingues2022value e @barros2024value 
+No âmbito da validação estatística, @domingues2022pietroski e @barros2024value 
 elevaram o rigor das análises ao empregar modelos multifatoriais para 
 comparar as estratégias de Graham, Greenblatt e Piotroski. 
-@domingues2022value destacaram a superioridade da estratégia de Graham 
+@domingues2022pietroski destacaram a superioridade da estratégia de Graham 
 (36,14% ao ano), enquanto @barros2024value propuseram o uso de rankings 
 setoriais para lidar com a heterogeneidade da B3. Por fim, @viana2024dividend 
 expandiram a discussão para a segurança dos proventos com a metodologia Big 
 Safe Dividends (BSD), provando que filtros de persistência de dividendos 
 são fontes consistentes de Alfa.
 
-O panorama apresentado revela uma trajetória de amadurecimento da literatura nacional, que progressivamente incorporou os fundamentos contábeis e financeiros à avaliação de ações de valor no Brasil. Dois aspectos, contudo, permanecem pouco explorados. O primeiro diz respeito à forma de operacionalizar o conceito de valor: como sintetizado na Tabela 2.1, a maioria dos estudos brasileiros emprega os filtros quantitativos de Graham como proxies ou aproximações do valor das empresas, sem estimar diretamente o valor intrínseco por meio da fórmula proposta por Graham nem impor uma exigência explícita e quantificada de margem de segurança como critério vinculante de seleção. O segundo refere-se à interpretação dos retornos: embora trabalhos recentes tenham passado a empregar modelos multifatoriais @domingues2022value;@barros2024value, ainda são escassas as análises que submetem a estratégia a uma sequência completa de especificações — do CAPM ao modelo de cinco fatores do NEFIN — com inferência robusta à heterocedasticidade, capaz de distinguir se o desempenho superior decorre de retornos anormais (alfa) ou de prêmios por exposição a fatores de risco sistemáticos.
-Soma-se a essas lacunas a limitada compreensão do papel da recomposição periódica das carteiras. Embora @rossijunior2022filtros tenha evidenciado que o rebalanceamento sistemático supera a estratégia buy-and-hold, o efeito específico da reaplicação periódica dos critérios de seleção sobre a geração de alfa, no âmbito de uma estratégia fundamentada no valor intrínseco e na margem de segurança, ainda carece de evidência empírica.
+O panorama apresentado revela uma trajetória de amadurecimento da literatura nacional, que progressivamente incorporou os fundamentos contábeis e financeiros à avaliação de ações de valor no Brasil. Dois aspectos, contudo, permanecem pouco explorados. O primeiro diz respeito à forma de operacionalizar o conceito de valor: como sintetizado na Tabela 2.1, a maioria dos estudos brasileiros emprega os filtros quantitativos de Graham como proxies ou aproximações do valor das empresas, sem estimar diretamente o valor intrínseco por meio da fórmula proposta por Graham nem impor uma exigência explícita e quantificada de margem de segurança como critério vinculante de seleção. O segundo refere-se à interpretação dos retornos: embora trabalhos recentes tenham passado a empregar modelos multifatoriais @domingues2022pietroski; @barros2024value, ainda são escassas as análises que submetem a estratégia a uma sequência completa de especificações — do CAPM ao modelo de cinco fatores do NEFIN — com inferência robusta à heterocedasticidade, capaz de distinguir se o desempenho superior decorre de retornos anormais (alfa) ou de prêmios por exposição a fatores de risco sistemáticos.
+Soma-se a essas lacunas a limitada compreensão do papel da recomposição periódica das carteiras. Embora @rossijunior2022value tenha evidenciado que o rebalanceamento sistemático supera a estratégia buy-and-hold, o efeito específico da reaplicação periódica dos critérios de seleção sobre a geração de alfa, no âmbito de uma estratégia fundamentada no valor intrínseco e na margem de segurança, ainda carece de evidência empírica.
 Inserindo-se nessa evolução e buscando preencher tais lacunas, o presente estudo integra, em um arcabouço único, os critérios clássicos de Graham, a aplicação explícita da Margem de Segurança e a análise de fatores de risco amplamente reconhecidos pela literatura de apreçamento de ativos.
 
 Para tanto, a investigação não se limita ao modelo tradicional, mas emprega 
@@ -661,11 +661,11 @@ library(kableExtra)
 tab01 <- tribble(
   ~`Autor(es)`, ~`Período`, ~`Objetivo`, ~`Resultados Principais`, ~`Valor Intrínseco`,
   "Salgueiro (2007)", "2000–2006", "Aplicação dos filtros de Graham", "Retorno de 646% vs 227% do Ibovespa", "Filtros tradicionais como proxy do valor",
-  "Pinheiro & Passos (2009)", "2000–2007", "Filtros aderentes à obra de Graham", "Retorno de 566% vs 219% do Ibovespa", "Estrutura fiel à proposta original; sem cálculo direto",
+  "Passos & Pinheiro (2009)", "2000–2007", "Filtros aderentes à obra de Graham", "Retorno de 566% vs 219% do Ibovespa", "Estrutura fiel à proposta original; sem cálculo direto",
   "Almeida et al. (2011)", "1997–2011", "Filtros via quartis", "Metade das carteiras superou o Ibovespa", "Múltiplos compatíveis; sem cálculo direto",
   "Holloway (2012)", "2008–2011", "Permanência em fundos", "ROA, lucros estáveis e margem bruta relevantes", "Aplicação indireta; fundamentos ligados ao valor",
   "Palazzo et al. (2014)", "2003–2012", "Teste dos filtros", "Porte, liquidez e lucros consistentes foram mais eficazes", "Filtros como aproximação; sem métrica formal",
-  "Holloway (2013)", "2008–2011", "Seleção por fundamentos", "ROA, lucros estáveis e margem bruta decisivos", "Alinhado à lógica do valuation",
+  "Holloway et al. (2013)", "2008–2011", "Seleção por fundamentos", "ROA, lucros estáveis e margem bruta decisivos", "Alinhado à lógica do valuation",
   "Zeidler (2014)", "2002–2014", "Magic Formula", "Todas as carteiras superaram o Ibovespa", "Valor implícito: ROIC + earnings yield",
   "Galdi & Lima (2016)", "2001–2011", "PEAD + filtros", "Surpresa de lucros melhora seleção", "Proxy de subavaliação; aplicação indireta",
   "Palazzo et al. (2018)", "2005–2015", "Adaptação dos filtros", "Lucros consistentes e liquidez se destacaram", "Sem cálculo direto; reforça fundamentos",
@@ -673,7 +673,7 @@ tab01 <- tribble(
   "Rodrigues et al. (2021)", "2010–2019", "Hierarquização de filtros", "Melhor seleção com ranking; dividendos menos relevantes", "Valuation implícito; sem fórmula unificada",
   "Conceição (2021)", "2006–2020", "Magic Formula e carteira", "Todas as carteiras superaram o benchmark", "Aproximação objetiva de valor",
   "Batista (2022)", "2010–2021", "Graham vs. Magic", "Magic teve retornos anormais; ciclo relevante", "Comparação entre métricas de valor",
-  "Rossi Jr. (2022)", "2015–2020", "Rebalanceamento + setor", "Melhor desempenho ajustado ao risco", "Aproximação dinâmica entre preço e fundamentos"
+  "Rossi Junior. (2022)", "2015–2020", "Rebalanceamento + setor", "Melhor desempenho ajustado ao risco", "Aproximação dinâmica entre preço e fundamentos"
 )
 
 # Cria a tabela usando o pacote kableExtra
@@ -924,7 +924,7 @@ A @tbl-2 apresenta a comparação entre os critérios originais de
 
 ```{r}
 #| label: tbl-2
-#| tbl-cap: "Comparação entre os filtros de Graham (2007) e Palazzo et al. (2018)."
+#| tbl-cap: "Comparação entre os filtros de Graham (2003) e Palazzo et al. (2018)."
 #| tbl-pos: "H"
 #| echo: false
 
@@ -950,7 +950,7 @@ tab02 <- data.frame(
   )
 )
 
-colnames(tab02) <- c("Nº", "Critérios de Graham (2007)", "Critérios de Palazzo et al. (2018)")
+colnames(tab02) <- c("Nº", "Critérios de Graham (2003)", "Critérios de Palazzo et al. (2018)")
 
 tab02 %>%
   kable("latex",
